@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -138,7 +138,7 @@ function starterData(){
   ];
   return {maps:specs.map(s=>{const layouts={};s.floorNames.forEach((_,f)=>{for(let v=1;v<=3;v++)layouts[f+'-'+v]=v===1?s.seed[f]:[]});return {...s,layouts}})};
 }
-function validData(x){return x&&Array.isArray(x.maps)&&x.maps.every(m=>m&&typeof m.name==='string'&&Array.isArray(m.floorNames)&&m.layouts&&typeof m.layouts==='object')}
+function validData(x){return x&&Array.isArray(x.maps)&&x.maps.length>0&&x.maps.every(m=>m&&typeof m.name==='string'&&Array.isArray(m.floorNames)&&m.layouts&&typeof m.layouts==='object')}
 let data;
 try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');data=validData(saved)?saved:starterData()}catch{data=starterData()}
 let mapId=data.maps[0]?.id, floorIndex=0, variation=1, tool='select', selectedId=null, undoStack=[], redoStack=[], draft=null, dragState=null;
