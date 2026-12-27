@@ -173,10 +173,13 @@
       .shell { padding: 18px 12px 28px; }
       .topbar { margin-bottom: 24px; }
       .top-note { display: none; }
-      .map-header { padding: 18px 16px 15px; }
+      .map-header { padding: 18px 16px 15px; flex-direction: column; }
       .map-board { padding: 0 8px 9px; }
+      .layout, .main-stack, .content-card, .map-board { min-width: 0; }
       .toolbar { align-items: flex-start; flex-direction: column; padding: 0 4px 10px; }
       .layers { padding-left: 2px; }
+      .mall-legend { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+      .mall-key { min-width: 0; font-size: 10px; }
       .lower-grid { grid-template-columns: 1fr; }
       .map-caption { align-items: flex-start; flex-direction: column; }
       .map-canvas { min-height: 210px; }
