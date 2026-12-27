@@ -115,6 +115,37 @@
     .legend-item { display: flex; align-items: center; gap: 5px; }
     .legend-symbol { display: inline-grid; place-items: center; width: 17px; height: 17px; border: 2px solid var(--orange); border-radius: 50%; color: var(--orange); font: 8px ui-monospace, monospace; }
     .legend-symbol.landmark { border-color: var(--lime); border-radius: 4px; background: #344b3b; }
+    .map-canvas.blueprint { background: #b9bab7; border-color: #777b78; }
+    .map-canvas.blueprint::before { display: none; }
+    #mapSvg.mall-svg { aspect-ratio: 1000 / 850; }
+    .mall-grid-bg { fill: url(#mallGrid); }
+    .mall-building { fill: url(#mallFloorGrid); stroke: #111; stroke-width: 7; stroke-linejoin: round; }
+    .mall-zone { stroke: #161616; stroke-width: 3; stroke-linejoin: round; }
+    .mall-wall { fill: none; stroke: #131313; stroke-width: 5; stroke-linecap: square; stroke-linejoin: miter; }
+    .mall-window { stroke: #f0cf12; stroke-width: 9; stroke-linecap: square; }
+    .mall-breakable { stroke: #e3212b; stroke-width: 9; stroke-linecap: square; }
+    .mall-blocked { fill: #090909; }
+    .mall-room-label { fill: #111; font-size: 18px; font-weight: 850; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+    .mall-room-sub { fill: #111; font-size: 12px; font-weight: 750; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+    .mall-exit { fill: #101010; }
+    .mall-exit-label { fill: #fff; font-size: 18px; font-weight: 850; text-anchor: middle; }
+    .mall-marker-gen { fill: #f32427; stroke: #101010; stroke-width: 2; }
+    .mall-marker-hatch { fill: #188be1; stroke: #101010; stroke-width: 2; }
+    .mall-marker-totem { fill: #e6b27f; stroke: #171717; stroke-width: 2.5; }
+    .mall-marker-face { fill: #171717; }
+    .mall-marker-drop { fill: #f1ce12; stroke: #111; stroke-width: 1.5; }
+    .mall-key { display: flex; align-items: center; gap: 7px; color: #303330; font-size: 11px; font-weight: 700; }
+    .mall-key-line { width: 22px; height: 7px; border-radius: 6px; background: #f0cf12; border: 1px solid #161616; }
+    .mall-key-line.breakable { background: #e3212b; }
+    .mall-key-square { width: 15px; height: 15px; background: #090909; border: 1px solid #090909; }
+    .mall-key-drop { color: #d0a900; font-size: 19px; line-height: 15px; }
+    .mall-key-totem { width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #111; background: #e6b27f; color: #111; font-size: 10px; }
+    .mall-key-hatch { width: 19px; height: 12px; border-radius: 8px; background: #188be1; border: 1px solid #111; }
+    .mall-key-gen { width: 17px; height: 16px; border-radius: 4px; display: grid; place-items: center; background: #f32427; border: 1px solid #111; color: white; font: 800 10px ui-monospace, monospace; }
+    .mall-legend { margin-top: 11px; padding: 12px 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 9px 13px; background: #ececea; border: 1px solid #b6b8b3; border-radius: 11px; }
+    .mall-legend[hidden] { display: none; }
+    .blueprint .map-caption { color: #555a55; }
+    .blueprint .map-caption strong { color: #111; }
     .lower-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
     .info-card { padding: 18px 20px; }
     .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
@@ -171,9 +202,9 @@
     </section>
     <div class="layout">
       <aside class="sidebar">
-        <div class="side-heading"><strong>맵 선택</strong><span class="count">03 MAPS</span></div>
+        <div class="side-heading"><strong>맵 선택</strong><span class="count">04 MAPS</span></div>
         <div class="map-list" id="mapList"></div>
-        <div class="side-foot">현재 플레이 가능한 예시 맵 세 개를 넣었어.<br>맵과 내용은 나중에 계속 추가할 수 있어.</div>
+        <div class="side-foot">플레이 가능한 맵 네 개를 넣었어.<br>하츠혼 몰은 층별 구조도로 정리했어.</div>
       </aside>
       <main class="main-stack">
         <section class="content-card">
@@ -198,10 +229,19 @@
             </div>
             <div class="map-caption">
               <span id="variationDescription"></span>
-              <span class="legend">
+              <span class="legend" id="standardLegend">
                 <span class="legend-item"><span class="legend-symbol">G</span> 발전기</span>
                 <span class="legend-item"><span class="legend-symbol landmark"></span> 주요 랜드마크</span>
               </span>
+            </div>
+            <div class="mall-legend" id="mallLegend" hidden>
+              <span class="mall-key"><span class="mall-key-line"></span> 창문</span>
+              <span class="mall-key"><span class="mall-key-line breakable"></span> 파괴 가능 벽</span>
+              <span class="mall-key"><span class="mall-key-square"></span> 통과 불가</span>
+              <span class="mall-key"><span class="mall-key-drop">↓</span> 낙하 지점</span>
+              <span class="mall-key"><span class="mall-key-totem">●</span> 토템</span>
+              <span class="mall-key"><span class="mall-key-hatch"></span> 해치</span>
+              <span class="mall-key"><span class="mall-key-gen">G</span> 발전기</span>
             </div>
           </div>
         </section>
@@ -225,6 +265,18 @@
   </div>
   <script>
     const maps = [
+      {
+        id: 'mall', icon: '▥', title: 'Hartshorne Mall', realm: 'The Subdivisions', size: '윗층 · 아랫층', area: '2개 층 구조도',
+        subtitle: '층별 공간과 통로, 상호작용 요소를 평면도로 살펴보기',
+        kind: 'mall',
+        features: [
+          ['층 구성', '윗층과 아랫층을 따로 선택해 구조를 볼 수 있어.'],
+          ['주요 구역', '대형 매장, 화장실, 식사 공간, 공사 구역, 중앙 정글짐 등을 표시했어.'],
+          ['도형 표기', '창문, 파괴 가능 벽, 통과 불가 구조물, 낙하 지점을 구분했어.']
+        ],
+        genNote: '<b>층별 표시:</b> 발전기, 해치, 토템 아이콘을 지도 위에 표시했어.<br>구역 경계와 아이콘 배치는 네가 준 윗층·아랫층 구조도를 참고해 다시 그린 도식이야.',
+        sources: []
+      },
       {
         id: 'coal', icon: '♨', title: 'Coal Tower', realm: 'The MacMillan Estate', size: '132 타일', area: '약 8,448 m²',
         subtitle: '숲과 폐허 사이에 자리한 2층 석탄 창고',
@@ -279,6 +331,7 @@
     ];
     let selectedMap = maps[0];
     let selectedVariant = 0;
+    let selectedFloor = 0;
 
     const escapeText = (value) => String(value).replace(/[&<>"']/g, (ch) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     function terrainMarkup(map) {
@@ -305,32 +358,147 @@
       const width = Math.max(72, Math.min(118, label.length * 9 + 22));
       return '<g><rect class="structure ' + (index % 2 ? 'secondary' : '') + '" x="' + (x - width/2) + '" y="' + (y - 22) + '" width="' + width + '" height="44" rx="10"/><text class="structure-label" x="' + x + '" y="' + (y + 4) + '">' + label + '</text></g>';
     }
+    function mallMarker(type, x, y) {
+      if (type === 'window') return '<line class="mall-window" x1="' + x + '" y1="' + y + '" x2="' + (x + 25) + '" y2="' + y + '"/>';
+      if (type === 'breakable') return '<line class="mall-breakable" x1="' + x + '" y1="' + y + '" x2="' + (x + 25) + '" y2="' + y + '"/>';
+      if (type === 'blocked') return '<rect class="mall-blocked" x="' + (x - 10) + '" y="' + (y - 10) + '" width="20" height="20"/>';
+      if (type === 'drop') return '<path class="mall-marker-drop" d="M' + (x - 5) + ' ' + (y - 8) + 'H' + (x + 5) + 'V' + (y + 3) + 'H' + (x + 12) + 'L' + x + ' ' + (y + 15) + 'L' + (x - 12) + ' ' + (y + 3) + 'H' + (x - 5) + 'Z"/>';
+      if (type === 'totem') return '<g><circle class="mall-marker-totem" cx="' + x + '" cy="' + y + '" r="10"/><circle class="mall-marker-face" cx="' + (x - 3) + '" cy="' + (y - 1) + '" r="1.5"/><circle class="mall-marker-face" cx="' + (x + 3) + '" cy="' + (y - 1) + '" r="1.5"/><path d="M' + (x - 3) + ' ' + (y + 4) + 'H' + (x + 3) + '" stroke="#171717" stroke-width="1.5"/></g>';
+      if (type === 'hatch') return '<rect class="mall-marker-hatch" x="' + (x - 11) + '" y="' + (y - 7) + '" width="22" height="14" rx="7"/>';
+      if (type === 'gen') return '<g><rect class="mall-marker-gen" x="' + (x - 11) + '" y="' + (y - 10) + '" width="22" height="20" rx="4"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">G</text></g>';
+      return '';
+    }
+    function mallFloorSvg(floor) {
+      const background = '<defs><pattern id="mallGrid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#aaaBA7" stroke-width="1"/></pattern><pattern id="mallFloorGrid" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#fafaf8"/><path d="M22 0H0V22" fill="none" stroke="#c5c6c2" stroke-width="1"/></pattern></defs><rect width="1000" height="850" fill="#d4d4d0"/><rect class="mall-grid-bg" x="0" y="0" width="1000" height="850"/>';
+      let structure = '';
+      let points = [];
+      if (floor === 0) {
+        structure =
+          '<path class="mall-building" d="M420 60H580V125H625V160H890V395H920V655L865 690V775H655V820H515V775H210V445L250 405V160H405V125H420Z"/>' +
+          '<path class="mall-zone" fill="#9cddbb" d="M250 160H400V350H280L250 325Z"/>' +
+          '<path class="mall-zone" fill="#f0a8b1" d="M625 160H850V350L805 388H670L625 340Z"/>' +
+          '<path class="mall-zone" fill="#303234" d="M430 220H565L605 260V350L570 390H425L390 350V265Z"/>' +
+          '<path class="mall-zone" fill="#2d3032" d="M435 425H570L610 465V555L580 590H425L395 555V465Z"/>' +
+          '<path class="mall-zone" fill="#c2dcf5" d="M285 575H430L455 600V700L425 725H300L270 690V610Z"/>' +
+          '<path class="mall-zone" fill="#c2dcf5" d="M515 690H650V775H515Z"/>' +
+          '<path class="mall-zone" fill="#f3c98a" d="M680 595H850V690H715L680 665Z"/>' +
+          '<path class="mall-zone" fill="#80d9d1" d="M765 535H850V595H765Z"/>' +
+          '<path class="mall-zone" fill="#fff1a0" d="M765 460H850V535H765Z"/>' +
+          '<path class="mall-zone" fill="#a9c9f0" d="M765 390H850V460H765Z"/>' +
+          '<path class="mall-zone" fill="#e7e7e4" d="M705 690H850V775H655V735Z"/>' +
+          '<circle cx="500" cy="305" r="42" fill="#12a9cf" stroke="#111" stroke-width="5"/>' +
+          '<ellipse cx="500" cy="310" rx="23" ry="13" fill="#eef7f4" stroke="#111" stroke-width="2"/>' +
+          '<path class="mall-wall" d="M405 160V350M625 160V205M625 340L660 390M250 350H390M605 265H625M250 405H430M610 425H680M680 595V690M765 390V595M515 690V775M655 690V775"/>' +
+          '<path class="mall-wall" d="M440 445V500H485V470M520 455V510H565M300 625H365V680M530 720H600V750M710 620H790V660"/>' +
+          '<rect class="mall-exit" x="420" y="25" width="160" height="58" rx="4"/><text class="mall-exit-label" x="500" y="61">탈출구</text>' +
+          '<rect class="mall-exit" x="420" y="790" width="160" height="55" rx="4"/><text class="mall-exit-label" x="500" y="825">탈출구</text>' +
+          '<text class="mall-room-label" x="325" y="257">화장실</text>' +
+          '<text class="mall-room-sub" x="410" y="229">판매공간</text>' +
+          '<text class="mall-room-label" x="742" y="278">대형 매장</text>' +
+          '<text class="mall-room-label" x="500" y="341">중앙 정원</text>' +
+          '<text class="mall-room-label" x="500" y="511">중앙 정글짐</text><text class="mall-room-sub" x="500" y="532">3가지 배치</text>' +
+          '<text class="mall-room-label" x="350" y="495">식사 공간</text>' +
+          '<text class="mall-room-label" x="357" y="653">공사 구역</text><text class="mall-room-sub" x="357" y="674">3가지 배치</text>' +
+          '<text class="mall-room-label" x="583" y="741">키즈</text><text class="mall-room-sub" x="583" y="760">(가게형)</text>' +
+          '<text class="mall-room-label" x="725" y="640">호스 플레이</text><text class="mall-room-sub" x="725" y="659">(가게형)</text>' +
+          '<text class="mall-room-label" x="807" y="500">탈의실</text><text class="mall-room-label" x="807" y="435">침실</text>' +
+          '<text class="mall-room-sub" x="718" y="490">위드스미스</text><text class="mall-room-sub" x="718" y="507">(카페형)</text>' +
+          '<text class="mall-room-sub" x="795" y="736">작업 공간</text>' +
+          '<text class="mall-room-sub" x="457" y="205">중앙 홀</text>';
+        points = [
+          ['window', 263, 240], ['window', 390, 320], ['window', 625, 235], ['window', 825, 282], ['window', 768, 482], ['window', 530, 775],
+          ['breakable', 285, 328], ['breakable', 730, 200], ['breakable', 825, 245], ['breakable', 810, 365], ['breakable', 435, 714],
+          ['blocked', 470, 120], ['blocked', 530, 170], ['blocked', 650, 410], ['blocked', 705, 430], ['blocked', 680, 700], ['blocked', 635, 525],
+          ['drop', 420, 250], ['drop', 600, 265], ['drop', 405, 355], ['drop', 590, 365], ['drop', 440, 425], ['drop', 575, 575], ['drop', 470, 610], ['drop', 625, 685],
+          ['totem', 390, 170], ['totem', 270, 195], ['totem', 435, 205], ['totem', 600, 195], ['totem', 800, 230], ['totem', 760, 690], ['totem', 575, 775],
+          ['hatch', 290, 260], ['hatch', 820, 175], ['hatch', 875, 420], ['hatch', 735, 585], ['hatch', 625, 720],
+          ['gen', 285, 325], ['gen', 390, 315], ['gen', 720, 205], ['gen', 810, 225], ['gen', 840, 445], ['gen', 820, 580], ['gen', 760, 670], ['gen', 430, 705], ['gen', 610, 750]
+        ];
+      } else {
+        structure =
+          '<path d="M170 150H835V640L785 690H665V770H455V730H250V615L205 565V360L170 325Z" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>' +
+          '<path class="mall-building" d="M365 125H625L660 160V520L625 555H600V615H455V585H370L340 550V170Z"/>' +
+          '<path class="mall-zone" fill="#25b8d7" d="M445 220L470 190H565L590 220V290L565 320H470L445 290Z"/>' +
+          '<path class="mall-zone" fill="#a5a6a4" d="M405 350H615V515H405Z"/>' +
+          '<path class="mall-wall" d="M365 165H625M390 330H615M390 525H625M405 350V515M615 350V515M470 190V220M565 190V220"/>' +
+          '<rect class="mall-exit" x="435" y="72" width="150" height="55" rx="4"/><text class="mall-exit-label" x="510" y="107">탈출구</text>' +
+          '<path d="M452 555L475 535H505L525 555L505 575H475Z M560 555L580 535H610L630 555L610 575H580Z" fill="#fff" stroke="#111" stroke-width="4"/>' +
+          '<path d="M475 575H605V625H475Z" fill="#f8f8f6" stroke="#111" stroke-width="4"/>' +
+          '<rect class="mall-exit" x="278" y="373" width="88" height="42" rx="3"/><text class="mall-exit-label" x="322" y="401" font-size="15">지하실</text>' +
+          '<text class="mall-room-label" x="510" y="264">중앙 정원</text>' +
+          '<text class="mall-room-label" x="510" y="420">중앙 정글짐</text><text class="mall-room-sub" x="510" y="444">3개 배치</text>' +
+          '<text class="mall-room-sub" x="510" y="490">중앙 홀</text>' +
+          '<path d="M480 248C490 230 500 230 510 248C520 230 530 230 540 248" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>';
+        points = [
+          ['window', 365, 195], ['window', 625, 190], ['window', 495, 610], ['window', 580, 610],
+          ['breakable', 390, 525], ['breakable', 590, 525],
+          ['blocked', 415, 185], ['blocked', 470, 185], ['blocked', 555, 185], ['blocked', 610, 185], ['blocked', 430, 360], ['blocked', 590, 360],
+          ['drop', 510, 550],
+          ['totem', 385, 200], ['totem', 555, 255], ['totem', 405, 345], ['totem', 610, 345], ['totem', 375, 485], ['totem', 640, 520],
+          ['hatch', 600, 310], ['hatch', 470, 470], ['hatch', 650, 490],
+          ['gen', 540, 230], ['gen', 635, 300], ['gen', 430, 520]
+        ];
+      }
+      const structuralMarkers = points.filter((point) => point[0] !== 'gen').map((point) => mallMarker(point[0], point[1], point[2])).join('');
+      const generatorMarkers = points.filter((point) => point[0] === 'gen').map((point) => mallMarker(point[0], point[1], point[2])).join('');
+      return background + '<g class="structure-layer">' + structure + structuralMarkers + '</g><g class="gen-layer">' + generatorMarkers + '</g>';
+    }
     function renderMap() {
-      const v = selectedMap.variants[selectedVariant];
       document.getElementById('realm').textContent = selectedMap.realm;
       document.getElementById('mapTitle').textContent = selectedMap.title;
       document.getElementById('mapSubtitle').textContent = selectedMap.subtitle;
       document.getElementById('mapSize').textContent = selectedMap.size;
       document.getElementById('mapArea').textContent = selectedMap.area;
-      document.getElementById('variationDescription').innerHTML = '<strong>예시 ' + (selectedVariant + 1) + ':</strong> ' + escapeText(v.desc) + ' 실제 맵 좌표가 아닌 설명용 도식.';
       document.getElementById('featureTag').textContent = selectedMap.realm;
       document.getElementById('featureList').innerHTML = selectedMap.features.map((f) => '<li><span><strong>' + escapeText(f[0]) + '</strong> · ' + escapeText(f[1]) + '</span></li>').join('');
       document.getElementById('genNote').innerHTML = selectedMap.genNote;
-      document.getElementById('sources').innerHTML = '<span>자료:</span>' + selectedMap.sources.map((s) => '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + escapeText(s[0]) + ' ↗</a>').join('');
       const variations = document.getElementById('variationGroup');
+      document.getElementById('sources').innerHTML = selectedMap.sources.length
+        ? '<span>자료:</span>' + selectedMap.sources.map((s) => '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">' + escapeText(s[0]) + ' ↗</a>').join('')
+        : '<span>참고 이미지: 사용자가 제공한 상층·하층 구조도</span>';
+      const mapCanvas = document.getElementById('mapCanvas');
+      const mapSvg = document.getElementById('mapSvg');
+      if (selectedMap.kind === 'mall') {
+        mapCanvas.classList.add('blueprint');
+        mapSvg.classList.add('mall-svg');
+        mapSvg.setAttribute('viewBox', '0 0 1000 850');
+        mapSvg.setAttribute('aria-label', selectedFloor === 0 ? 'Hartshorne Mall 윗층 구조도' : 'Hartshorne Mall 아랫층 구조도');
+        document.getElementById('mallLegend').hidden = false;
+        document.getElementById('standardLegend').hidden = true;
+        variations.innerHTML = '<span class="toolbar-label">층 선택</span>' +
+          '<button class="variation-button ' + (selectedFloor === 0 ? 'active' : '') + '" data-floor="0" aria-pressed="' + (selectedFloor === 0) + '">윗층</button>' +
+          '<button class="variation-button ' + (selectedFloor === 1 ? 'active' : '') + '" data-floor="1" aria-pressed="' + (selectedFloor === 1) + '">아랫층</button>';
+        variations.querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
+          selectedFloor = Number(button.dataset.floor);
+          renderMap();
+        }));
+        document.getElementById('variationDescription').innerHTML = selectedFloor === 0
+          ? '<strong>윗층:</strong> 상점과 중앙 구역, 남쪽 출구가 있는 층별 구조도.'
+          : '<strong>아랫층:</strong> 중앙 정원 주변과 지하 연결 구역을 보는 구조도.';
+        mapSvg.innerHTML = mallFloorSvg(selectedFloor);
+        mapCanvas.classList.toggle('hide-gens', !document.getElementById('toggleGens').checked);
+        mapCanvas.classList.toggle('hide-structures', !document.getElementById('toggleStructures').checked);
+        return;
+      }
+      mapCanvas.classList.remove('blueprint');
+      mapSvg.classList.remove('mall-svg');
+      mapSvg.setAttribute('viewBox', '0 0 1000 620');
+      document.getElementById('mallLegend').hidden = true;
+      document.getElementById('standardLegend').hidden = false;
+      const v = selectedMap.variants[selectedVariant];
+      document.getElementById('variationDescription').innerHTML = '<strong>예시 ' + (selectedVariant + 1) + ':</strong> ' + escapeText(v.desc) + ' 실제 맵 좌표가 아닌 설명용 도식.';
       variations.innerHTML = '<span class="toolbar-label">배치 예시</span>' + selectedMap.variants.map((_, i) => '<button class="variation-button ' + (i === selectedVariant ? 'active' : '') + '" data-variant="' + i + '" aria-pressed="' + (i === selectedVariant) + '">0' + (i + 1) + '</button>').join('');
       variations.querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
         selectedVariant = Number(button.dataset.variant);
         renderMap();
       }));
       const landX = v.land[0], landY = v.land[1];
-      const structureSvg = v.structs.map(structureMarkup).join('');
       const gens = v.gens.map((point, i) => {
         const isLandmark = i === 0;
         const label = isLandmark ? 'G' : 'G';
         return '<g><circle class="gen-node" cx="' + point[0] + '" cy="' + point[1] + '" r="' + (isLandmark ? 20 : 16) + '"/><text class="gen-text" x="' + point[0] + '" y="' + point[1] + '">' + label + '</text></g>';
       }).join('');
-      document.getElementById('mapSvg').innerHTML =
+      mapSvg.innerHTML =
         '<defs><filter id="soft"><feGaussianBlur stdDeviation="18"/></filter></defs>' +
         '<ellipse cx="' + landX + '" cy="' + landY + '" rx="150" ry="110" fill="#bdde91" opacity=".06" filter="url(#soft)"/>' +
         terrainMarkup(selectedMap) +
@@ -349,6 +517,7 @@
       list.querySelectorAll('button').forEach((button) => button.addEventListener('click', () => {
         selectedMap = maps.find((map) => map.id === button.dataset.map);
         selectedVariant = 0;
+        selectedFloor = 0;
         renderList();
         renderMap();
       }));
