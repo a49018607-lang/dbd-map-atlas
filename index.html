@@ -188,7 +188,7 @@ function starterData(){
     {id:'nostromo-wreckage',name:'Nostromo Wreckage',realm:'Dvarka Deepwood',icon:'✦',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Dvarka%20Deepwood/Nostromo%20Wreckage.webp'},
     {id:'tricksters-delusion',name:"Trickster's Delusion",realm:'Sleepless District',icon:'☾',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Sleepless%20District/Tricksters%20Delusion.webp'}
   ];
-  return {catalogVersion:3,maps:catalog.map(s=>{const floorNames=s.floorNames||['지상'],layouts={};floorNames.forEach((_,f)=>{for(let v=1;v<=3;v++)layouts[f+'-'+v]=[]});return {...s,floorNames,layouts}})};
+  return {catalogVersion:4,maps:catalog.map(s=>{const floorNames=s.floorNames||['지상'],layouts={};floorNames.forEach((_,f)=>{for(let v=1;v<=3;v++)layouts[f+'-'+v]=[]});return {...s,floorNames,layouts}})};
 }
 function sameLegacyMap(saved,legacy){
   if(!saved||saved.name!==legacy.name||JSON.stringify(saved.floorNames)!==JSON.stringify(legacy.floorNames))return false;
@@ -196,10 +196,10 @@ function sameLegacyMap(saved,legacy){
   return keys.every(k=>{const a=saved.layouts?.[k],b=legacy.layouts[k];if(!Array.isArray(a)||a.length!==b.length)return false;const strip=x=>JSON.stringify(x.map(({id,...rest})=>rest));return strip(a)===strip(b)});
 }
 function upgradeData(saved){
-  const base=starterData(),baseById=new Map(base.maps.map(m=>[m.id,m])),legacyById=new Map(legacyStarterData().maps.map(m=>[m.id,m]));
-  const maps=saved.maps.map(m=>{const fresh=baseById.get(m.id),legacy=legacyById.get(m.id);if(legacy&&sameLegacyMap(m,legacy))return JSON.parse(JSON.stringify(fresh));if(fresh)return {...m,realm:fresh.realm,referenceImage:fresh.referenceImage,floorImages:fresh.floorImages||m.floorImages,icon:m.icon||fresh.icon};return m});
+  const base=starterData(),baseById=new Map(base.maps.map(m=>[m.id,m])),legacyById=new Map(legacyStarterData().maps.map(m=>[m.id,m])),replaceOldMockups=(saved.catalogVersion||0)<4,oldMockupIds=new Set(['mall','coal','gas','cow']);
+  const maps=saved.maps.map(m=>{const fresh=baseById.get(m.id),legacy=legacyById.get(m.id);if(fresh&&replaceOldMockups&&oldMockupIds.has(m.id))return {...m,floorNames:fresh.floorNames,layouts:JSON.parse(JSON.stringify(fresh.layouts)),realm:fresh.realm,referenceImage:fresh.referenceImage,floorImages:fresh.floorImages||m.floorImages,icon:m.icon||fresh.icon};if(legacy&&sameLegacyMap(m,legacy))return JSON.parse(JSON.stringify(fresh));if(fresh)return {...m,realm:fresh.realm,referenceImage:fresh.referenceImage,floorImages:fresh.floorImages||m.floorImages,icon:m.icon||fresh.icon};return m});
   for(const fresh of base.maps)if(!maps.some(m=>m.id===fresh.id))maps.push(JSON.parse(JSON.stringify(fresh)));
-  return {...saved,catalogVersion:3,maps};
+  return {...saved,catalogVersion:4,maps};
 }function validData(x){return x&&Array.isArray(x.maps)&&x.maps.length>0&&x.maps.every(m=>m&&typeof m.name==='string'&&Array.isArray(m.floorNames)&&m.layouts&&typeof m.layouts==='object')}
 let data, dataMigrated=false;
 try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(validData(saved)){data=upgradeData(saved);dataMigrated=JSON.stringify(saved)!==JSON.stringify(data)}else{data=starterData();dataMigrated=true}}catch{data=starterData();dataMigrated=true}let mapId=data.maps[0]?.id, floorIndex=0, variation=1, tool='select', selectedId=null, undoStack=[], redoStack=[], draft=null, dragState=null;
@@ -315,4 +315,5 @@ if(dataMigrated)save();
 </script>
 </body>
 </html>
+
 
