@@ -7,9 +7,9 @@
 1. Supabase에서 프로젝트를 만듭니다.
 2. **SQL Editor**에서 `supabase-setup.sql` 전체를 실행합니다.
 3. **Project Settings → API**에서 Project URL과 Publishable key를 `supabase-config.js`에 넣습니다.
-4. **Authentication → URL Configuration**에서 Site URL을 `https://a49018607-lang.github.io/dbd-map-atlas/`로 설정하고, 같은 주소를 Redirect URLs에 추가합니다.
-5. 사이트가 배포된 뒤 두 사람이 로그인 창에서 각자 **계정 만들기**를 누릅니다. 메일 확인이 켜져 있으면 확인 메일을 마친 뒤 로그인합니다.
-6. 두 계정이 만들어진 뒤 `supabase-setup.sql` 마지막 예시 쿼리의 이메일 두 개를 실제 주소로 바꿔 실행해 편집 권한을 등록합니다.
+4. 사이트가 배포된 뒤 두 사람이 로그인 창에서 각자 **계정 만들기**를 누릅니다. 메일 확인이 켜져 있으면 확인 메일을 마친 뒤 로그인합니다.
+5. 두 계정이 만들어진 뒤 `supabase-setup.sql` 마지막 예시 쿼리의 이메일 두 개를 실제 주소로 바꿔 실행해 편집 권한을 등록합니다.
+6. 확인 메일에서 사이트로 바로 돌아오게 하려면 **Authentication → URL Configuration**에서 Site URL을 `https://a49018607-lang.github.io/dbd-map-atlas/`로 설정하고 같은 주소를 Redirect URLs에 추가합니다. 설정하지 않아도 확인을 마친 뒤 사이트를 다시 열면 로그인할 수 있습니다.
 
 `supabase-config.js`는 공개 사이트에 올라가는 파일입니다. Publishable key만 넣고 `service_role` 키는 넣지 마세요. 쓰기 권한은 데이터베이스의 RLS 정책이 편집자 목록을 확인해서 제한합니다.
 
