@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -16,7 +16,8 @@ button.small,.action-button,.tool-button,.tab-button{border:1px solid #394340;ba
 .tabs-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 18px 12px;border-bottom:1px solid var(--line)}.tab-group{display:flex;align-items:center;gap:5px;margin-right:12px}.tab-label{color:var(--muted);font-size:10px;margin-right:3px}.tab-button.active{background:var(--lime);border-color:var(--lime);color:#171c14}.tab-button{min-width:33px;padding:6px 9px}
 .editor-layout{display:grid;grid-template-columns:160px minmax(0,1fr) 190px;gap:10px;padding:12px}.tool-panel,.props-panel{background:#171c1c;border:1px solid #303837;border-radius:12px;padding:10px}.panel-title{font-size:10px;font-weight:800;color:#dbe2dc;margin:1px 0 8px}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tool-button{min-height:45px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;color:#bac4bd}.tool-icon{font-size:16px;line-height:1}.tool-button.active{background:#394733;border-color:var(--lime);color:#f0f8e8}.tool-help{margin-top:9px;color:#818e86;font-size:9px;line-height:1.55}.mini-fields{display:grid;gap:5px;margin-top:9px}.mini-fields label{display:grid;gap:4px;color:#95a099;font-size:9px}.mini-fields input{width:100%;background:#252b2a;border:1px solid #404946;color:#eef1ed;border-radius:7px;padding:6px;font-size:10px}.mini-fields input[type=color]{height:28px;padding:2px}
 .canvas-area{min-width:0}.canvas-frame{position:relative;border:1px solid #535a56;border-radius:12px;overflow:hidden;background:#bfc0bc;box-shadow:0 8px 26px #0003}#board{display:block;width:100%;height:auto;aspect-ratio:1000/680;touch-action:none;user-select:none}#board .wall{stroke:#111;stroke-width:8;stroke-linecap:square;fill:none}#board .zone{stroke:#111;stroke-width:4}.zone-label{font-size:18px;font-weight:850;fill:#111;text-anchor:middle;dominant-baseline:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;pointer-events:none}.marker-label{font-size:11px;font-weight:800;fill:#111;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}.object{cursor:move}.object text{pointer-events:none}.selection-outline{fill:none;stroke:#1684e8;stroke-width:3;stroke-dasharray:8 5;pointer-events:none}.draft{stroke:#2269a5;stroke-width:6;stroke-dasharray:8 6;fill:#50a9ee33;pointer-events:none}.canvas-caption{display:flex;justify-content:space-between;gap:8px;padding:8px 3px 0;color:#929e96;font-size:9px;line-height:1.45}.props-panel label{display:block;color:#94a099;font-size:9px;margin:10px 0 5px}.props-panel input,.props-panel select{width:100%;background:#252b2a;border:1px solid #404946;color:#eef1ed;border-radius:7px;padding:7px;font-size:10px}.size-control{display:flex;align-items:center;gap:8px}.props-panel .size-control input[type=range]{width:auto;flex:1;min-width:0;padding:0;accent-color:var(--lime)}.size-value{min-width:38px;text-align:right;color:#dfe8dc;font-variant-numeric:tabular-nums}.props-panel input[type=color]{height:33px;padding:3px}.props-panel .small{width:100%;margin-top:8px}.props-empty{color:#7f8983;font-size:10px;line-height:1.6;padding:4px 0}.props-empty[hidden],.property-fields[hidden]{display:none}
-.bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 12px}.file-actions{display:flex;gap:6px;flex-wrap:wrap}.storage-note{color:#89938d;font-size:9px}.rotate-control{display:flex;align-items:center;gap:6px}.rotate-control input[type=range]{flex:1;min-width:0;padding:0;accent-color:var(--lime)}.props-panel .rotate-control .small{width:26px;flex:0 0 26px;margin:0;padding:5px 2px}.rotate-control .size-value{min-width:30px;text-align:right;font-size:9px}
+.bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 12px}.file-actions{display:flex;gap:6px;flex-wrap:wrap}.storage-note{color:#89938d;font-size:9px}
+.rotate-control{display:flex;align-items:center;gap:6px}.rotate-control input[type=range]{flex:1;min-width:0;padding:0;accent-color:var(--lime)}.props-panel .rotate-control .small{width:26px;flex:0 0 26px;margin:0;padding:5px 2px}.rotate-control .size-value{min-width:30px;text-align:right;font-size:9px}
 #fileInput{display:none}
 @media(max-width:1100px){.editor-layout{grid-template-columns:145px minmax(0,1fr)}.props-panel{grid-column:1/-1}.props-panel .property-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}.props-panel .props-empty{grid-column:1/-1}}
 @media(max-width:760px){.shell{padding:12px 10px 24px}.layout{grid-template-columns:1fr}.sidebar{position:static;padding:9px}.map-list{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden}.map-item{min-width:165px}.side-actions{max-width:270px}.tip{display:none}.workspace-head{padding:13px 12px 10px;display:block}.head-actions{justify-content:flex-start;margin-top:10px}.tabs-row{padding:0 12px 10px}.editor-layout{grid-template-columns:1fr;padding:9px;gap:8px}.tool-panel{padding:8px}.tool-grid{display:flex;overflow-x:auto;gap:5px}.tool-button{min-width:57px;min-height:44px}.tool-help{display:none}.props-panel{grid-column:auto}.props-panel .property-fields{display:block}.canvas-caption{flex-direction:column}.bottom-bar{align-items:flex-start;flex-direction:column}.storage-note{line-height:1.5}}
@@ -51,7 +52,8 @@ button.small,.action-button,.tool-button,.tab-button{border:1px solid #394340;ba
           <div class="panel-title">그리기 도구</div>
           <div class="tool-grid" id="toolGrid">
             <button class="tool-button active" data-tool="select"><span class="tool-icon">↖</span>선택 / 이동</button>
-            <button class="tool-button" data-tool="wall"><span class="tool-icon">━</span>벽</button><button class="tool-button" data-tool="draw"><span class="tool-icon">✎</span>자유선</button>
+            <button class="tool-button" data-tool="wall"><span class="tool-icon">━</span>벽</button>
+            <button class="tool-button" data-tool="draw"><span class="tool-icon">✎</span>자유선</button>
             <button class="tool-button" data-tool="zone"><span class="tool-icon">▧</span>구역</button>
             <button class="tool-button" data-tool="window"><span class="tool-icon">🟨</span>창문</button>
             <button class="tool-button" data-tool="breakable"><span class="tool-icon">🟥</span>파괴 벽</button>
@@ -76,7 +78,8 @@ button.small,.action-button,.tool-button,.tab-button{border:1px solid #394340;ba
           <div id="propertyFields" class="property-fields" hidden>
             <label for="objectLabel">이름 / 설명</label><input id="objectLabel" type="text" maxlength="32">
             <label for="objectSize">크기 조절</label><div class="size-control"><input id="objectSize" type="range" min="25" max="200" step="5" value="100"><output id="objectSizeValue" class="size-value">100%</output></div>
-            <label for="objectRotation">회전</label><div class="rotate-control"><button class="small" id="rotateLeft" type="button" title="15도 왼쪽 회전">↶</button><input id="objectRotation" type="range" min="-180" max="180" step="1" value="0"><output id="objectRotationValue" class="size-value">0°</output><button class="small" id="rotateRight" type="button" title="15도 오른쪽 회전">↷</button></div><label for="objectColor">색상</label><input id="objectColor" type="color" value="#b8ddc4">
+            <label for="objectRotation">회전</label><div class="rotate-control"><button class="small" id="rotateLeft" type="button" title="15도 왼쪽 회전">↶</button><input id="objectRotation" type="range" min="-180" max="180" step="1" value="0"><output id="objectRotationValue" class="size-value">0°</output><button class="small" id="rotateRight" type="button" title="15도 오른쪽 회전">↷</button></div>
+            <label for="objectColor">색상</label><input id="objectColor" type="color" value="#b8ddc4">
             <button class="small warn" id="deleteObject">선택 항목 삭제</button>
           </div>
         </aside>
@@ -143,53 +146,53 @@ function legacyStarterData(){
 }
 function starterData(){
   const catalog=[
-    {id:'mall',name:'Hartshorne Mall',realm:'The Subdivisions',icon:'▥',floorNames:['윗층','아랫층'],referenceImage:'./hartshorne-upper-reference.png',floorImages:['./hartshorne-upper-reference.png','./hartshorne-lower-reference.png']},
-    {id:'coal',name:'Coal Tower',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Coal%20Tower.webp'},
-    {id:'groaning-storehouse',name:'Groaning Storehouse',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Groaning%20Storehouse.webp'},
-    {id:'ironworks-of-misery',name:'Ironworks of Misery',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Ironworks%20Of%20Misery.webp'},
-    {id:'shelter-woods',name:'Shelter Woods',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Shelter%20Woods.webp'},
-    {id:'suffocation-pit',name:'Suffocation Pit',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Suffocation%20Pit.webp'},
-    {id:'azarovs-resting-place',name:"Azarov's Resting Place",realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Azarovs%20Resting%20Place.webp'},
-    {id:'blood-lodge',name:'Blood Lodge',realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Blood%20Lodge.webp'},
-    {id:'gas',name:'Gas Heaven',realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Gas%20Heaven.webp'},
-    {id:'wreckers-yard',name:"Wreckers' Yard",realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Wreckers.webp'},
-    {id:'wretched-shop',name:'Wretched Shop',realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Wretched%20Shop.webp'},
-    {id:'cow',name:'Fractured Cowshed',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/Fractured%20Cowshed.webp'},
-    {id:'rancid-abattoir',name:'Rancid Abattoir',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/Rancid%20Abbatoir.webp'},
-    {id:'rotten-fields',name:'Rotten Fields',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/Rotten%20Fields.webp'},
-    {id:'thompson-house',name:'The Thompson House',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/The%20Thompson%20House.webp'},
-    {id:'torment-creek',name:'Torment Creek',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/Torment%20Creek.webp'},
-    {id:'disturbed-ward',name:'Disturbed Ward',realm:'Crotus Prenn Asylum',icon:'☼',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Crotus%20Pen/Disturbed%20Ward.webp'},
-    {id:'father-campbells-chapel',name:"Father Campbell's Chapel",realm:'Crotus Prenn Asylum',icon:'☼',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Crotus%20Pen/Father%20Campbells%20Chapel.webp'},
-    {id:'pale-rose',name:'The Pale Rose',realm:'Backwater Swamp',icon:'≋',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Swamp/Pale%20Rose.webp'},
-    {id:'grim-pantry',name:'Grim Pantry',realm:'Backwater Swamp',icon:'≋',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Swamp/Grim%20Pantry.webp'},
-    {id:'treatment-theatre',name:'Treatment Theatre',realm:"Léry's Memorial Institute",icon:'▦',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Lerys.webp'},
-    {id:'mothers-dwelling',name:"Mother's Dwelling",realm:'Red Forest',icon:'🌲',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Red%20Forest/Mothers%20Dwelling.webp'},
-    {id:'temple-of-purgation',name:'The Temple of Purgation',realm:'Red Forest',icon:'🌲',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Red%20Forest/Temple%20of%20Purgation.webp'},
-    {id:'badham-preschool',name:'Badham Preschool',realm:'Springwood',icon:'⌂',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Badham/Preschool1.webp'},
-    {id:'the-game',name:'The Game',realm:'Gideon Meat Plant',icon:'▦',floorNames:['윗층','아랫층'],referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/The%20Game.webp'},
-    {id:'family-residence',name:'Family Residence',realm:'Yamaoka Estate',icon:'⛩',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Yamaoka/Family%20Residence.webp'},
-    {id:'sanctum-of-wrath',name:'Sanctum of Wrath',realm:'Yamaoka Estate',icon:'⛩',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Yamaoka/Sanctum%20of%20Wrath.webp'},
-    {id:'mount-ormond-resort',name:'Mount Ormond Resort',realm:'Ormond',icon:'❄',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Ormond/Ormond.webp'},
-    {id:'ormond-lake-mine',name:'Ormond Lake Mine',realm:'Ormond',icon:'❄',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Ormond/Ormond%20Lake%20Mine.webp'},
-    {id:'underground-complex',name:'The Underground Complex',realm:'Hawkins National Laboratory',icon:'▣',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Hawkins.webp'},
-    {id:'dead-dawg-saloon',name:'Dead Dawg Saloon',realm:'Grave of Glenvale',icon:'⚒',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Dead%20Dawg%20Saloon.webp'},
-    {id:'midwich',name:'Midwich Elementary School',realm:'Silent Hill',icon:'▤',floorNames:['윗층','아랫층'],referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Midwich.gif'},
-    {id:'rpd-east-wing',name:'Raccoon City Police Station East Wing',realm:'Raccoon City',icon:'♜',floorNames:['윗층','아랫층'],referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Raccoon%20City/Rpd%20East%20Wing.webp'},
-    {id:'rpd-west-wing',name:'Raccoon City Police Station West Wing',realm:'Raccoon City',icon:'♜',floorNames:['윗층','아랫층'],referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Raccoon%20City/Rpd%20West%20Wing.webp'},
-    {id:'eyrie-of-crows',name:'Eyrie of Crows',realm:'Forsaken Boneyard',icon:'◇',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Boneyard/Eyrie%20of%20Crows.webp'},
-    {id:'dead-sands',name:'Dead Sands',realm:'Forsaken Boneyard',icon:'◇',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Boneyard/Dead%20Sands.webp'},
-    {id:'garden-of-joy',name:'Garden of Joy',realm:'Withered Isle',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Garden%20of%20Joy.webp'},
-    {id:'greenville-square',name:'Greenville Square',realm:'Withered Isle',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Greenville%20Square.webp'},
-    {id:'freddy-fazbears-pizza',name:"Freddy Fazbear's Pizza",realm:'Withered Isle',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Freddy%20Fazbears%20Pizza.webp'},
-    {id:'fallen-refuge',name:'Fallen Refuge',realm:'Withered Isle',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Fallen%20Refuge.webp'},
-    {id:'shattered-square',name:'The Shattered Square',realm:'The Decimated Borgo',icon:'♜',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Borgo/Shattered%20Square.webp'},
-    {id:'forgotten-ruins',name:'Forgotten Ruins',realm:'The Decimated Borgo',icon:'♜',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Borgo/Forgotten%20Ruins.webp'},
-    {id:'toba-landing',name:'Toba Landing',realm:'Dvarka Deepwood',icon:'✦',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Dvarka%20Deepwood/Toba%20Landing.webp'},
-    {id:'nostromo-wreckage',name:'Nostromo Wreckage',realm:'Dvarka Deepwood',icon:'✦',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Dvarka%20Deepwood/Nostromo%20Wreckage.webp'},
-    {id:'tricksters-delusion',name:"Trickster's Delusion",realm:'Sleepless District',icon:'☾',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Sleepless%20District/Tricksters%20Delusion.webp'}
+    {id:'mall',name:'하츠혼 쇼핑몰',realm:'The Subdivisions',icon:'▥',floorNames:['윗층','아랫층'],referenceImage:'./hartshorne-upper-reference.png',floorImages:['./hartshorne-upper-reference.png','./hartshorne-lower-reference.png']},
+    {id:'coal',name:'석탄 저장소',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Coal%20Tower.webp'},
+    {id:'groaning-storehouse',name:'비명을 지르는 창고',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Groaning%20Storehouse.webp'},
+    {id:'ironworks-of-misery',name:'고통의 제철소',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Ironworks%20Of%20Misery.webp'},
+    {id:'shelter-woods',name:'그늘진 숲',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Shelter%20Woods.webp'},
+    {id:'suffocation-pit',name:'질식의 구덩이',realm:'The MacMillan Estate',icon:'♨',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/McMillan/Suffocation%20Pit.webp'},
+    {id:'azarovs-resting-place',name:'아자로프의 휴게실',realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Azarovs%20Resting%20Place.webp'},
+    {id:'blood-lodge',name:'피의 오두막',realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Blood%20Lodge.webp'},
+    {id:'gas',name:'가스 헤븐',realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Gas%20Heaven.webp'},
+    {id:'wreckers-yard',name:'폐차장',realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Wreckers.webp'},
+    {id:'wretched-shop',name:'정비소',realm:'Autohaven Wreckers',icon:'⛽',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Azarovs/Wretched%20Shop.webp'},
+    {id:'cow',name:'갈라진 축사',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/Fractured%20Cowshed.webp'},
+    {id:'rancid-abattoir',name:'부패한 도축장',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/Rancid%20Abbatoir.webp'},
+    {id:'rotten-fields',name:'썩은 들판',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/Rotten%20Fields.webp'},
+    {id:'thompson-house',name:'톰슨 가의 저택',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/The%20Thompson%20House.webp'},
+    {id:'torment-creek',name:'고통의 계곡',realm:'Coldwind Farm',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Coldwind/Torment%20Creek.webp'},
+    {id:'disturbed-ward',name:'동요하는 병동',realm:'Crotus Prenn Asylum',icon:'☼',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Crotus%20Pen/Disturbed%20Ward.webp'},
+    {id:'father-campbells-chapel',name:'캠벨 신부의 예배당',realm:'Crotus Prenn Asylum',icon:'☼',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Crotus%20Pen/Father%20Campbells%20Chapel.webp'},
+    {id:'pale-rose',name:'페일 로즈 호',realm:'Backwater Swamp',icon:'≋',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Swamp/Pale%20Rose.webp'},
+    {id:'grim-pantry',name:'암울한 식료품 저장소',realm:'Backwater Swamp',icon:'≋',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Swamp/Grim%20Pantry.webp'},
+    {id:'treatment-theatre',name:'치료관',realm:"Léry's Memorial Institute",icon:'▦',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Lerys.webp'},
+    {id:'mothers-dwelling',name:'어머니의 집',realm:'Red Forest',icon:'🌲',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Red%20Forest/Mothers%20Dwelling.webp'},
+    {id:'temple-of-purgation',name:'정화의 사원',realm:'Red Forest',icon:'🌲',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Red%20Forest/Temple%20of%20Purgation.webp'},
+    {id:'badham-preschool',name:'배드햄 유치원',realm:'Springwood',icon:'⌂',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Badham/Preschool1.webp'},
+    {id:'the-game',name:'게임',realm:'Gideon Meat Plant',icon:'▦',floorNames:['윗층','아랫층'],referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/The%20Game.webp'},
+    {id:'family-residence',name:'야마오카 가문 주택',realm:'Yamaoka Estate',icon:'⛩',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Yamaoka/Family%20Residence.webp'},
+    {id:'sanctum-of-wrath',name:'분노의 사원',realm:'Yamaoka Estate',icon:'⛩',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Yamaoka/Sanctum%20of%20Wrath.webp'},
+    {id:'mount-ormond-resort',name:'오르몬드 산 리조트',realm:'Ormond',icon:'❄',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Ormond/Ormond.webp'},
+    {id:'ormond-lake-mine',name:'오르몬드 호수 채굴장',realm:'Ormond',icon:'❄',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Ormond/Ormond%20Lake%20Mine.webp'},
+    {id:'underground-complex',name:'지하 단지',realm:'Hawkins National Laboratory',icon:'▣',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Hawkins.webp'},
+    {id:'dead-dawg-saloon',name:'폐허가 된 술집',realm:'Grave of Glenvale',icon:'⚒',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Dead%20Dawg%20Saloon.webp'},
+    {id:'midwich',name:'미드위치 초등학교',realm:'Silent Hill',icon:'▤',floorNames:['윗층','아랫층'],referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Midwich.gif'},
+    {id:'rpd-east-wing',name:'라쿤 시티 경찰서 동관',realm:'Raccoon City',icon:'♜',floorNames:['윗층','아랫층'],referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Raccoon%20City/Rpd%20East%20Wing.webp'},
+    {id:'rpd-west-wing',name:'라쿤 시티 경찰서 서관',realm:'Raccoon City',icon:'♜',floorNames:['윗층','아랫층'],referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Raccoon%20City/Rpd%20West%20Wing.webp'},
+    {id:'eyrie-of-crows',name:'까마귀 둥지',realm:'Forsaken Boneyard',icon:'◇',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Boneyard/Eyrie%20of%20Crows.webp'},
+    {id:'dead-sands',name:'죽음의 모래',realm:'Forsaken Boneyard',icon:'◇',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Boneyard/Dead%20Sands.webp'},
+    {id:'garden-of-joy',name:'즐거움의 정원',realm:'Withered Isle',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Garden%20of%20Joy.webp'},
+    {id:'greenville-square',name:'그린빌 광장',realm:'Withered Isle',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Greenville%20Square.webp'},
+    {id:'freddy-fazbears-pizza',name:'프레디 파즈베어의 피자가게',realm:'Withered Isle',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Freddy%20Fazbears%20Pizza.webp'},
+    {id:'fallen-refuge',name:'몰락한 피난처',realm:'Withered Isle',icon:'♧',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Other/Fallen%20Refuge.webp'},
+    {id:'shattered-square',name:'산산조각 난 광장',realm:'The Decimated Borgo',icon:'♜',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Borgo/Shattered%20Square.webp'},
+    {id:'forgotten-ruins',name:'잊혀진 유적지',realm:'The Decimated Borgo',icon:'♜',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Borgo/Forgotten%20Ruins.webp'},
+    {id:'toba-landing',name:'토바 착륙',realm:'Dvarka Deepwood',icon:'✦',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Dvarka%20Deepwood/Toba%20Landing.webp'},
+    {id:'nostromo-wreckage',name:'노스트로모 잔해',realm:'Dvarka Deepwood',icon:'✦',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Dvarka%20Deepwood/Nostromo%20Wreckage.webp'},
+    {id:'tricksters-delusion',name:'트릭스터의 망상',realm:'Sleepless District',icon:'☾',referenceImage:'https://hens333.vercel.app/img/dbd/callouts/Sleepless%20District/Tricksters%20Delusion.webp'}
   ];
-  return {catalogVersion:4,maps:catalog.map(s=>{const floorNames=s.floorNames||['지상'],layouts={};floorNames.forEach((_,f)=>{for(let v=1;v<=3;v++)layouts[f+'-'+v]=[]});return {...s,floorNames,layouts}})};
+  return {catalogVersion:5,maps:catalog.map(s=>{const floorNames=s.floorNames||['지상'],layouts={};floorNames.forEach((_,f)=>{for(let v=1;v<=3;v++)layouts[f+'-'+v]=[]});return {...s,floorNames,layouts}})};
 }
 function sameLegacyMap(saved,legacy){
   if(!saved||saved.name!==legacy.name||JSON.stringify(saved.floorNames)!==JSON.stringify(legacy.floorNames))return false;
@@ -198,9 +201,10 @@ function sameLegacyMap(saved,legacy){
 }
 function upgradeData(saved){
   const base=starterData(),baseById=new Map(base.maps.map(m=>[m.id,m])),legacyById=new Map(legacyStarterData().maps.map(m=>[m.id,m])),replaceOldMockups=(saved.catalogVersion||0)<4,oldMockupIds=new Set(['mall','coal','gas','cow']);
-  const maps=saved.maps.map(m=>{const fresh=baseById.get(m.id),legacy=legacyById.get(m.id);if(fresh&&replaceOldMockups&&oldMockupIds.has(m.id))return {...m,floorNames:fresh.floorNames,layouts:JSON.parse(JSON.stringify(fresh.layouts)),realm:fresh.realm,referenceImage:fresh.referenceImage,floorImages:fresh.floorImages||m.floorImages,icon:m.icon||fresh.icon};if(legacy&&sameLegacyMap(m,legacy))return JSON.parse(JSON.stringify(fresh));if(fresh)return {...m,realm:fresh.realm,referenceImage:fresh.referenceImage,floorImages:fresh.floorImages||m.floorImages,icon:m.icon||fresh.icon};return m});
+  const englishNames={mall:'Hartshorne Mall',coal:'Coal Tower','groaning-storehouse':'Groaning Storehouse','ironworks-of-misery':'Ironworks of Misery','shelter-woods':'Shelter Woods','suffocation-pit':'Suffocation Pit','azarovs-resting-place':"Azarov's Resting Place",'blood-lodge':'Blood Lodge',gas:'Gas Heaven','wreckers-yard':"Wreckers' Yard",'wretched-shop':'Wretched Shop',cow:'Fractured Cowshed','rancid-abattoir':'Rancid Abattoir','rotten-fields':'Rotten Fields','thompson-house':'The Thompson House','torment-creek':'Torment Creek','disturbed-ward':'Disturbed Ward','father-campbells-chapel':"Father Campbell's Chapel",'pale-rose':'The Pale Rose','grim-pantry':'Grim Pantry','treatment-theatre':'Treatment Theatre','mothers-dwelling':"Mother's Dwelling",'temple-of-purgation':'The Temple of Purgation','badham-preschool':'Badham Preschool','the-game':'The Game','family-residence':'Family Residence','sanctum-of-wrath':'Sanctum of Wrath','mount-ormond-resort':'Mount Ormond Resort','ormond-lake-mine':'Ormond Lake Mine','underground-complex':'The Underground Complex','dead-dawg-saloon':'Dead Dawg Saloon',midwich:'Midwich Elementary School','rpd-east-wing':'Raccoon City Police Station East Wing','rpd-west-wing':'Raccoon City Police Station West Wing','eyrie-of-crows':'Eyrie of Crows','dead-sands':'Dead Sands','garden-of-joy':'Garden of Joy','greenville-square':'Greenville Square','freddy-fazbears-pizza':"Freddy Fazbear's Pizza",'fallen-refuge':'Fallen Refuge','shattered-square':'The Shattered Square','forgotten-ruins':'Forgotten Ruins','toba-landing':'Toba Landing','nostromo-wreckage':'Nostromo Wreckage','tricksters-delusion':"Trickster's Delusion"};
+  const maps=saved.maps.map(m=>{const fresh=baseById.get(m.id),legacy=legacyById.get(m.id),name=fresh&&m.name===englishNames[m.id]?fresh.name:m.name;if(fresh&&replaceOldMockups&&oldMockupIds.has(m.id))return {...m,name,floorNames:fresh.floorNames,layouts:JSON.parse(JSON.stringify(fresh.layouts)),realm:fresh.realm,referenceImage:fresh.referenceImage,floorImages:fresh.floorImages||m.floorImages,icon:m.icon||fresh.icon};if(legacy&&sameLegacyMap(m,legacy))return JSON.parse(JSON.stringify(fresh));if(fresh)return {...m,name,realm:fresh.realm,referenceImage:fresh.referenceImage,floorImages:fresh.floorImages||m.floorImages,icon:m.icon||fresh.icon};return m});
   for(const fresh of base.maps)if(!maps.some(m=>m.id===fresh.id))maps.push(JSON.parse(JSON.stringify(fresh)));
-  return {...saved,catalogVersion:4,maps};
+  return {...saved,catalogVersion:5,maps};
 }function validData(x){return x&&Array.isArray(x.maps)&&x.maps.length>0&&x.maps.every(m=>m&&typeof m.name==='string'&&Array.isArray(m.floorNames)&&m.layouts&&typeof m.layouts==='object')}
 let data, dataMigrated=false;
 try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(validData(saved)){data=upgradeData(saved);dataMigrated=JSON.stringify(saved)!==JSON.stringify(data)}else{data=starterData();dataMigrated=true}}catch{data=starterData();dataMigrated=true}let mapId=data.maps[0]?.id, floorIndex=0, variation=1, tool='select', selectedId=null, undoStack=[], redoStack=[], draft=null, dragState=null;
@@ -213,14 +217,17 @@ function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));docum
 function svgEl(name,attrs={}){const e=document.createElementNS(SVGNS,name);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));return e}
 function pointFromEvent(e,snap=true){const p=board.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(board.getScreenCTM().inverse()),round=v=>snap?Math.round(v/grid)*grid:Math.round(v*10)/10;return {x:Math.max(0,Math.min(1000,round(q.x))),y:Math.max(0,Math.min(680,round(q.y)))}}
 function bounds(o){if(o.type==='wall')return {x:Math.min(o.x1,o.x2),y:Math.min(o.y1,o.y2),w:Math.max(1,Math.abs(o.x2-o.x1)),h:Math.max(1,Math.abs(o.y2-o.y1))};if(o.type==='zone'||o.type==='blocked')return{x:o.x,y:o.y,w:o.w,h:o.h};if(o.type==='draw'&&Array.isArray(o.points)&&o.points.length){const xs=o.points.map(p=>p.x),ys=o.points.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(1,Math.max(...xs)-x),h:Math.max(1,Math.max(...ys)-y)}}if(o.type==='label')return{x:o.x-30,y:o.y-22,w:Math.max(60,(o.label||'텍스트').length*16),h:44};return{x:o.x-24,y:o.y-24,w:48,h:48}}
-function normalizedRotation(value){let angle=((Number(value)||0)+180)%360;if(angle<0)angle+=360;return angle-180}function objectTransform(o,override={}){const b=bounds(o),cx=b.x+b.w/2,cy=b.y+b.h/2,scale=override.scale??(Number(o.scale)||1),rotation=override.rotation??(Number(o.rotation)||0),dx=override.translateX||0,dy=override.translateY||0;if(scale===1&&rotation===0&&dx===0&&dy===0)return '';return 'translate('+dx+' '+dy+') translate('+cx+' '+cy+') rotate('+rotation+') scale('+scale+') translate('+(-cx)+' '+(-cy)+')'}function pointsPath(points){return points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ')}function renderObject(o){
+function normalizedRotation(value){let angle=((Number(value)||0)+180)%360;if(angle<0)angle+=360;return angle-180}
+function objectTransform(o,override={}){const b=bounds(o),cx=b.x+b.w/2,cy=b.y+b.h/2,scale=override.scale??(Number(o.scale)||1),rotation=override.rotation??(Number(o.rotation)||0),dx=override.translateX||0,dy=override.translateY||0;if(scale===1&&rotation===0&&dx===0&&dy===0)return '';return 'translate('+dx+' '+dy+') translate('+cx+' '+cy+') rotate('+rotation+') scale('+scale+') translate('+(-cx)+' '+(-cy)+')'}
+function pointsPath(points){return points.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ')}
+function renderObject(o){
   const g=svgEl('g',{class:'object'+(o.id===selectedId?' selected':''),'data-id':o.id});
   let b=bounds(o);
-  const scale=Math.max(.25,Math.min(2,Number(o.scale)||1));g.setAttribute('transform',objectTransform(o,{scale,rotation:normalizedRotation(o.rotation)}));
-  if(false){}
+  g.setAttribute('transform',objectTransform(o,{scale:Math.max(.25,Math.min(2,Number(o.scale)||1)),rotation:normalizedRotation(o.rotation)}));
   if(o.type==='wall')g.appendChild(svgEl('line',{x1:o.x1,y1:o.y1,x2:o.x2,y2:o.y2,class:'wall'}));
   else if(o.type==='zone'){g.appendChild(svgEl('rect',{x:o.x,y:o.y,width:o.w,height:o.h,fill:o.fill||palette[0],class:'zone'}));if(o.label)g.appendChild(svgEl('text',{x:o.x+o.w/2,y:o.y+o.h/2,class:'zone-label'})).textContent=o.label}
-  else if(o.type==='blocked')g.appendChild(svgEl('rect',{x:o.x,y:o.y,width:o.w,height:o.h,fill:'#111',stroke:'#111','stroke-width':3}));else if(o.type==='draw')g.appendChild(svgEl('path',{d:pointsPath(o.points||[]),fill:'none',stroke:o.fill||'#3c4d42','stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'}));
+  else if(o.type==='blocked')g.appendChild(svgEl('rect',{x:o.x,y:o.y,width:o.w,height:o.h,fill:'#111',stroke:'#111','stroke-width':3}));
+  else if(o.type==='draw')g.appendChild(svgEl('path',{d:pointsPath(o.points||[]),fill:'none',stroke:o.fill||'#3c4d42','stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'}));
   else if(o.type==='window'||o.type==='breakable'){g.appendChild(svgEl('line',{x1:o.x-22,y1:o.y,x2:o.x+22,y2:o.y,stroke:o.type==='window'?'#f0cf12':'#e3212b','stroke-width':10,'stroke-linecap':'square'}))}
   else if(o.type==='drop'){g.appendChild(svgEl('path',{d:'M'+(o.x-5)+' '+(o.y-20)+'H'+(o.x+5)+'V'+(o.y+2)+'H'+(o.x+17)+'L'+o.x+' '+(o.y+20)+'L'+(o.x-17)+' '+(o.y+2)+'H'+(o.x-5)+'Z',fill:'#f1ce12',stroke:'#111','stroke-width':2}))}
   else if(o.type==='totem'){g.appendChild(svgEl('circle',{cx:o.x,cy:o.y,r:15,fill:'#e6b27f',stroke:'#111','stroke-width':3}));g.appendChild(svgEl('text',{x:o.x,y:o.y+5,class:'marker-label'})).textContent='●'}
@@ -263,8 +270,9 @@ function render(){
 function setTool(next){tool=next;selectedId=null;document.querySelectorAll('.tool-button').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));render()}
 function addPointObject(type,p){remember();const label=type==='label'?(document.getElementById('newLabel')?.value||'텍스트'):'';const o={id:crypto.randomUUID(),type,x:p.x,y:p.y,label};objects().push(o);selectedId=o.id;save();render()}
 function makePreview(type,start){const el=svgEl(type==='wall'?'line':'rect',{class:'draft'});if(type==='wall'){el.setAttribute('x1',start.x);el.setAttribute('y1',start.y);el.setAttribute('x2',start.x);el.setAttribute('y2',start.y)}else{el.setAttribute('x',start.x);el.setAttribute('y',start.y);el.setAttribute('width',1);el.setAttribute('height',1)}board.appendChild(el);return el}
-board.addEventListener('pointerdown',e=>{if(tool==='draw'){const p=pointFromEvent(e,false),el=svgEl('path',{class:'draft',d:'M'+p.x+' '+p.y,fill:'none',stroke:document.getElementById('zoneColor').value,'stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'});board.appendChild(el);draft={type:'draw',points:[p],el};board.setPointerCapture(e.pointerId);return}
-  const p=pointFromEvent(e,!draft||draft.type!=='draw');
+board.addEventListener('pointerdown',e=>{
+  if(tool==='draw'){const p=pointFromEvent(e,false),el=svgEl('path',{class:'draft',d:'M'+p.x+' '+p.y,fill:'none',stroke:document.getElementById('zoneColor').value,'stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'});board.appendChild(el);draft={type:'draw',points:[p],el};board.setPointerCapture(e.pointerId);return}
+  const p=pointFromEvent(e);
   if(tool==='select'){
     const hit=e.target.closest('[data-id]'),id=hit?.getAttribute('data-id');selectedId=id||null;const obj=objects().find(x=>x.id===id);
     render();if(obj){dragState={id,start:p,el:board.querySelector('[data-id="'+id+'"]'),dx:0,dy:0};board.setPointerCapture(e.pointerId)}return
@@ -274,15 +282,17 @@ board.addEventListener('pointerdown',e=>{if(tool==='draw'){const p=pointFromEven
 });
 board.addEventListener('pointermove',e=>{
   const p=pointFromEvent(e,!draft||draft.type!=='draw');
-  if(draft?.type==='draw'){const last=draft.points[draft.points.length-1];if(Math.hypot(p.x-last.x,p.y-last.y)>=2){draft.points.push(p);draft.el.setAttribute('d',pointsPath(draft.points))}}else if(draft){draft.end=p;if(draft.type==='wall'){draft.el.setAttribute('x2',p.x);draft.el.setAttribute('y2',p.y)}else{draft.el.setAttribute('x',Math.min(p.x,draft.start.x));draft.el.setAttribute('y',Math.min(p.y,draft.start.y));draft.el.setAttribute('width',Math.max(grid,Math.abs(p.x-draft.start.x)));draft.el.setAttribute('height',Math.max(grid,Math.abs(p.y-draft.start.y)))}}
+  if(draft?.type==='draw'){const last=draft.points[draft.points.length-1];if(Math.hypot(p.x-last.x,p.y-last.y)>=2){draft.points.push(p);draft.el.setAttribute('d',pointsPath(draft.points))}}
+  else if(draft){draft.end=p;if(draft.type==='wall'){draft.el.setAttribute('x2',p.x);draft.el.setAttribute('y2',p.y)}else{draft.el.setAttribute('x',Math.min(p.x,draft.start.x));draft.el.setAttribute('y',Math.min(p.y,draft.start.y));draft.el.setAttribute('width',Math.max(grid,Math.abs(p.x-draft.start.x)));draft.el.setAttribute('height',Math.max(grid,Math.abs(p.y-draft.start.y)))}}
   if(dragState){dragState.dx=p.x-dragState.start.x;dragState.dy=p.y-dragState.start.y;const obj=objects().find(x=>x.id===dragState.id);if(obj)dragState.el?.setAttribute('transform',objectTransform(obj,{translateX:dragState.dx,translateY:dragState.dy}))}
 });
 board.addEventListener('pointerup',e=>{
   if(draft){
-    if(draft.type==='draw'){const points=draft.points.slice();if(points.length===1)points.push({x:Math.min(1000,points[0].x+2),y:Math.min(680,points[0].y+2)});draft.el.remove();remember();const o={id:crypto.randomUUID(),type:'draw',points,fill:document.getElementById('zoneColor').value,scale:1,rotation:0};objects().push(o);selectedId=o.id;draft=null;save();render();return}let {start,end,type}=draft;draft.el.remove();const dx=end.x-start.x,dy=end.y-start.y;
+    if(draft.type==='draw'){const points=draft.points.slice();if(points.length===1)points.push({x:Math.min(1000,points[0].x+2),y:Math.min(680,points[0].y+2)});draft.el.remove();remember();const o={id:crypto.randomUUID(),type:'draw',points,fill:document.getElementById('zoneColor').value,scale:1,rotation:0};objects().push(o);selectedId=o.id;draft=null;save();render();return}
+    let {start,end,type}=draft;draft.el.remove();const dx=end.x-start.x,dy=end.y-start.y;
     if(type==='wall'&&Math.abs(dx)+Math.abs(dy)<grid){end={x:Math.min(980,start.x+100),y:start.y}}
-    if(type==='wall'){remember();const o={id:crypto.randomUUID(),type:'wall',x1:start.x,y1:start.y,x2:end.x,y2:end.y};objects().push(o);selectedId=o.id}
-    else{const x=Math.min(start.x,end.x),y=Math.min(start.y,end.y),w=Math.max(grid,Math.abs(dx)),h=Math.max(grid,Math.abs(dy));remember();const o={id:crypto.randomUUID(),type,x,y,w,h,label:type==='zone'?(document.getElementById('newLabel').value||'구역'):'',fill:document.getElementById('zoneColor').value};objects().push(o);selectedId=o.id}
+    if(type==='wall'){remember();const o={id:crypto.randomUUID(),type:'wall',x1:start.x,y1:start.y,x2:end.x,y2:end.y,scale:1,rotation:0};objects().push(o);selectedId=o.id}
+    else{const x=Math.min(start.x,end.x),y=Math.min(start.y,end.y),w=Math.max(grid,Math.abs(dx)),h=Math.max(grid,Math.abs(dy));remember();const o={id:crypto.randomUUID(),type,x,y,w,h,label:type==='zone'?(document.getElementById('newLabel').value||'구역'):'',fill:document.getElementById('zoneColor').value,scale:1,rotation:0};objects().push(o);selectedId=o.id}
     draft=null;save();render();return
   }
   if(dragState){const obj=objects().find(x=>x.id===dragState.id),dx=Math.round((dragState.dx||0)/grid)*grid,dy=Math.round((dragState.dy||0)/grid)*grid;if(obj&&(dx||dy)){remember();if(obj.type==='wall'){obj.x1+=dx;obj.x2+=dx;obj.y1+=dy;obj.y2+=dy}else if(obj.type==='draw'){obj.points=obj.points.map(p=>({x:Math.max(0,Math.min(1000,p.x+dx)),y:Math.max(0,Math.min(680,p.y+dy))}))}else{obj.x+=dx;obj.y+=dy}}dragState=null;save();render()}
@@ -291,7 +301,12 @@ board.addEventListener('pointercancel',()=>{if(draft){draft.el.remove();draft=nu
 function mutateSelected(change){const o=objects().find(x=>x.id===selectedId);if(!o)return;remember();change(o);save();render()}
 const objectSizeInput=document.getElementById('objectSize');
 objectSizeInput.addEventListener('input',e=>{const o=objects().find(x=>x.id===selectedId);if(!o)return;const el=board.querySelector('[data-id="'+selectedId+'"]');document.getElementById('objectSizeValue').textContent=e.target.value+'%';if(el)el.setAttribute('transform',objectTransform(o,{scale:Number(e.target.value)/100,rotation:normalizedRotation(o.rotation)}))});
-objectSizeInput.addEventListener('change',e=>mutateSelected(o=>{o.scale=Number(e.target.value)/100}));const objectRotationInput=document.getElementById('objectRotation');objectRotationInput.addEventListener('input',e=>{const o=objects().find(x=>x.id===selectedId);if(!o)return;const rotation=Number(e.target.value),el=board.querySelector('[data-id="'+selectedId+'"]');document.getElementById('objectRotationValue').textContent=rotation+'°';if(el)el.setAttribute('transform',objectTransform(o,{scale:Math.max(.25,Math.min(2,Number(o.scale)||1)),rotation}))});objectRotationInput.addEventListener('change',e=>mutateSelected(o=>{o.rotation=normalizedRotation(e.target.value)}));document.getElementById('rotateLeft').addEventListener('click',()=>mutateSelected(o=>{o.rotation=normalizedRotation((Number(o.rotation)||0)-15)}));document.getElementById('rotateRight').addEventListener('click',()=>mutateSelected(o=>{o.rotation=normalizedRotation((Number(o.rotation)||0)+15)}));
+objectSizeInput.addEventListener('change',e=>mutateSelected(o=>{o.scale=Number(e.target.value)/100}));
+const objectRotationInput=document.getElementById('objectRotation');
+objectRotationInput.addEventListener('input',e=>{const o=objects().find(x=>x.id===selectedId);if(!o)return;const rotation=Number(e.target.value),el=board.querySelector('[data-id="'+selectedId+'"]');document.getElementById('objectRotationValue').textContent=rotation+'°';if(el)el.setAttribute('transform',objectTransform(o,{scale:Math.max(.25,Math.min(2,Number(o.scale)||1)),rotation}))});
+objectRotationInput.addEventListener('change',e=>mutateSelected(o=>{o.rotation=normalizedRotation(e.target.value)}));
+document.getElementById('rotateLeft').addEventListener('click',()=>mutateSelected(o=>{o.rotation=normalizedRotation((Number(o.rotation)||0)-15)}));
+document.getElementById('rotateRight').addEventListener('click',()=>mutateSelected(o=>{o.rotation=normalizedRotation((Number(o.rotation)||0)+15)}));
 document.getElementById('objectLabel').addEventListener('change',e=>mutateSelected(o=>{o.label=e.target.value}));
 document.getElementById('objectColor').addEventListener('change',e=>mutateSelected(o=>{if(o.type==='zone'||o.type==='draw')o.fill=e.target.value}));
 document.getElementById('deleteObject').addEventListener('click',()=>{if(!selectedId)return;remember();const i=objects().findIndex(o=>o.id===selectedId);if(i>=0)objects().splice(i,1);selectedId=null;save();render()});
@@ -321,6 +336,7 @@ if(dataMigrated)save();
 </script>
 </body>
 </html>
+
 
 
 
