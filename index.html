@@ -11,6 +11,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -20%,rgba(103,126,95,.17),transparent 45%),var(--bg);color:var(--text);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}
 .shell{max-width:1580px;margin:auto;padding:22px 24px 36px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:19px}.brand{display:flex;align-items:center;gap:11px}.brand-icon{width:38px;height:38px;border-radius:12px;background:var(--lime);color:#111710;display:grid;place-items:center;font-size:20px;font-weight:900}.brand-name{font-size:16px;font-weight:800}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.1em;margin-top:3px}.save-state{color:#aeb9b1;font-size:11px;display:flex;align-items:center;gap:7px}.save-dot{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.topbar-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}.auth-status{color:#aeb9b1;font-size:10px}.auth-actions{display:flex;gap:6px;align-items:center}.auth-dialog{width:min(420px,calc(100vw - 28px));border:1px solid #4a5550;border-radius:16px;background:#1b2020;color:var(--text);padding:20px;box-shadow:0 18px 60px #0009}.auth-dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.auth-dialog h2{margin:0 0 7px;font-size:18px}.auth-dialog p{margin:0 0 14px;color:var(--muted);font-size:11px;line-height:1.6}.auth-dialog label{display:grid;gap:6px;margin:11px 0;color:#aeb9b1;font-size:10px}.auth-dialog input{width:100%;background:#252b2a;border:1px solid #404946;color:#eef1ed;border-radius:8px;padding:10px;font-size:12px}.auth-dialog .dialog-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:16px}.auth-dialog .auth-error{min-height:16px;color:#ffb5aa;font-size:10px;margin-top:8px}
 .layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:14px;align-items:start}.panel{background:rgba(27,32,32,.96);border:1px solid var(--line);border-radius:16px}.sidebar{padding:13px;position:sticky;top:12px}.section-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.section-top strong{font-size:11px;letter-spacing:.04em}.subtle{color:var(--muted);font-size:10px}.map-list{display:grid;gap:6px;max-height:min(60vh,650px);overflow:auto;padding-right:2px}.map-search{width:100%;margin:0 0 8px;background:#252b2a;border:1px solid #404946;color:#eef1ed;border-radius:8px;padding:8px 9px;font-size:10px}.map-search::placeholder{color:#87928b}.map-item{width:100%;display:flex;align-items:center;gap:9px;text-align:left;color:var(--text);padding:9px;border:1px solid transparent;border-radius:11px;background:transparent}.map-item:hover{background:#252b29}.map-item.active{background:#252e29;border-color:#56694d}.map-badge{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#303936;color:var(--lime);display:grid;place-items:center;font-size:13px;font-weight:800}.map-item.active .map-badge{background:var(--lime);color:#141a14}.map-label{font-weight:750;font-size:11px}.map-kind{font-size:9px;color:var(--muted);margin-top:3px}.side-actions{display:flex;gap:6px;margin-top:11px}.side-actions button{flex:1}.tip{border-top:1px solid var(--line);margin-top:12px;padding:10px 2px 0;color:#98a29d;font-size:10px;line-height:1.55}
 button.small,.action-button,.tool-button,.tab-button{border:1px solid #394340;background:#252b2b;color:#dce3de;border-radius:9px;padding:7px 9px;font-size:10px;font-weight:700;transition:.15s ease}button.small:hover,.action-button:hover,.tool-button:hover,.tab-button:hover{border-color:#718276;color:white}.action-button.primary{background:var(--lime);border-color:var(--lime);color:#151b13}.action-button.warn{color:#ffb5aa}.action-row{display:flex;gap:7px;flex-wrap:wrap}
 .workspace{min-width:0;overflow:hidden}.workspace-head{padding:16px 18px 12px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.workspace-head h1{margin:0;font-size:23px;letter-spacing:-.04em}.workspace-head p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}.head-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
@@ -28,7 +29,10 @@ button.small,.action-button,.tool-button,.tab-button{border:1px solid #394340;ba
 <div class="shell">
   <header class="topbar">
     <div class="brand"><div class="brand-icon" aria-hidden="true">⌖</div><div><div class="brand-name">안개 지도첩 · 도면 편집실</div><div class="brand-sub">DEAD BY DAYLIGHT · DRAW YOUR MAP</div></div></div>
-    <div class="save-state"><span class="save-dot"></span><span id="saveState">이 브라우저에 자동 저장돼요</span></div>
+    <div class="topbar-tools">
+      <div class="save-state"><span class="save-dot"></span><span id="saveState">이 브라우저에 자동 저장돼요</span></div>
+      <div class="auth-actions" id="authActions" hidden><span class="auth-status" id="authStatus"></span><button class="small" id="initializeSharedButton" type="button" hidden>공유 도면 시작</button><button class="small" id="loginButton" type="button">로그인</button><button class="small" id="logoutButton" type="button" hidden>로그아웃</button></div>
+    </div>
   </header>
   <div class="layout">
     <aside class="panel sidebar">
@@ -92,8 +96,22 @@ button.small,.action-button,.tool-button,.tab-button{border:1px solid #394340;ba
     </main>
   </div>
 </div>
+<dialog class="auth-dialog" id="authDialog">
+  <form id="authForm" method="dialog">
+    <h2>편집자 로그인</h2>
+    <p>계정을 만들거나 로그인할 수 있어. 도면 저장은 편집자로 승인된 계정만 가능해.</p>
+    <label>이메일<input id="authEmail" type="email" autocomplete="username" required></label>
+    <label>비밀번호<input id="authPassword" type="password" autocomplete="current-password" required></label>
+    <div class="auth-error" id="authError" role="status"></div>
+    <div class="dialog-actions"><button class="small" id="cancelLogin" type="button">취소</button><button class="small" id="createAccountButton" type="button">계정 만들기</button><button class="action-button primary" id="submitLogin" type="submit">로그인</button></div>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
 const grid=20, SVGNS='http://www.w3.org/2000/svg', STORAGE_KEY='mist-map-drawing-editor-v1';
+const cloudConfig=window.MIST_MAP_SUPABASE_CONFIG||{},cloudConfigured=!!(cloudConfig.url&&cloudConfig.publishableKey),supabaseClient=cloudConfigured&&window.supabase?.createClient?window.supabase.createClient(cloudConfig.url,cloudConfig.publishableKey):null;
+let currentUser=null,isEditor=!cloudConfigured,sharedReady=false,sharedMissing=false,sharedSaveTimer=null,sharedSaveQueue=Promise.resolve();
 const palette=['#9cddbb','#f1b0b5','#c2dcf5','#f3c98a','#c9e2e1','#d8c6ee'];
 const esc=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wall=(x1,y1,x2,y2)=>({id:crypto.randomUUID(),type:'wall',x1,y1,x2,y2});
@@ -214,7 +232,16 @@ function currentMap(){return data.maps.find(m=>m.id===mapId)||data.maps[0]}
 function layoutKey(){return floorIndex+'-'+variation}
 function objects(){const m=currentMap();if(!m)return [];const k=layoutKey();if(!Array.isArray(m.layouts[k]))m.layouts[k]=[];return m.layouts[k]}
 function remember(){undoStack.push(JSON.stringify(data));if(undoStack.length>40)undoStack.shift();redoStack=[]}
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));document.getElementById('saveState').textContent='저장됨 · 이 브라우저'}catch{document.getElementById('saveState').textContent='저장 공간을 사용할 수 없음'}}
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));if(cloudConfigured){document.getElementById('saveState').textContent=isEditor?(sharedReady?'저장 대기 중 · 공유 도면':'로컬에 저장됨 · 공유 도면 시작 필요'):'공유 도면 · 보기 전용';if(isEditor&&sharedReady)queueSharedSave()}else document.getElementById('saveState').textContent='저장됨 · 이 브라우저'}catch{document.getElementById('saveState').textContent='저장 공간을 사용할 수 없음'}}
+function canEditMap(){return !cloudConfigured||isEditor}
+function applyEditorAccess(){const locked=!canEditMap();document.querySelectorAll('.tool-button').forEach(b=>{b.disabled=locked&&b.dataset.tool!=='select'});['addMap','renameMap','addFloor','clearLayout','saveButton','undoButton','redoButton','deleteObject','objectLabel','objectSize','objectRotation','rotateLeft','rotateRight','importJson'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=locked});document.getElementById('copyFirst').disabled=locked||variation===1;if(locked&&tool!=='select'){tool='select';document.querySelectorAll('.tool-button').forEach(b=>b.classList.toggle('active',b.dataset.tool==='select'))}}
+function updateAuthUi(){const actions=document.getElementById('authActions');actions.hidden=!cloudConfigured;if(!cloudConfigured)return;document.getElementById('loginButton').hidden=!!currentUser;document.getElementById('logoutButton').hidden=!currentUser;document.getElementById('initializeSharedButton').hidden=!(isEditor&&sharedMissing);const status=document.getElementById('authStatus');status.textContent=currentUser?(isEditor?currentUser.email+' · 편집 가능':currentUser.email+' · 보기 전용'): '로그인하면 편집 가능';applyEditorAccess()}
+function setCloudStatus(message){document.getElementById('saveState').textContent=message}
+function queueSharedSave(){if(!supabaseClient||!isEditor||!sharedReady)return;clearTimeout(sharedSaveTimer);sharedSaveTimer=setTimeout(()=>{const snapshot=JSON.parse(JSON.stringify(data));sharedSaveQueue=sharedSaveQueue.then(async()=>{if(!isEditor||!sharedReady)return;const {error}=await supabaseClient.from('dbd_map_atlas_state').upsert({id:'main',document:snapshot,updated_at:new Date().toISOString()},{onConflict:'id'});setCloudStatus(error?'공유 저장 실패 · 다시 저장해줘':'저장됨 · 공유 도면')}).catch(()=>setCloudStatus('공유 저장 실패 · 다시 저장해줘'))},450)}
+async function loadSharedData(){if(!supabaseClient)return;setCloudStatus('공유 도면 불러오는 중…');const {data:row,error}=await supabaseClient.from('dbd_map_atlas_state').select('document').eq('id','main').maybeSingle();if(error){sharedReady=false;setCloudStatus('공유 도면 연결 실패');return}if(row?.document&&validData(row.document)){data=upgradeData(row.document);sharedReady=true;sharedMissing=false;mapId=data.maps[0]?.id;floorIndex=0;variation=1;selectedId=null;try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data))}catch{}setCloudStatus('공유 도면 불러옴');render()}else{sharedReady=false;sharedMissing=true;if(!isEditor){data=starterData();mapId=data.maps[0]?.id;floorIndex=0;variation=1;selectedId=null}updateAuthUi();setCloudStatus(isEditor?'공유 도면을 시작할 수 있어':'공유 도면 준비 중');render()}}
+async function syncAuthState(session){currentUser=session?.user||null;isEditor=false;if(currentUser&&supabaseClient){const {data:membership,error}=await supabaseClient.from('dbd_map_atlas_editors').select('user_id').eq('user_id',currentUser.id).maybeSingle();isEditor=!!membership&&!error}updateAuthUi();await loadSharedData();updateAuthUi()}
+async function initializeCloud(){if(!cloudConfigured){updateAuthUi();return}if(!supabaseClient){document.getElementById('authActions').hidden=false;document.getElementById('authStatus').textContent='로그인 연결 설정을 확인해줘';setCloudStatus('로그인 연결을 불러오지 못했어');return}updateAuthUi();const {data:{session}}=await supabaseClient.auth.getSession();await syncAuthState(session);supabaseClient.auth.onAuthStateChange((_event,nextSession)=>{setTimeout(()=>syncAuthState(nextSession),0)})}
+async function seedSharedData(){if(!supabaseClient||!isEditor)return;const button=document.getElementById('initializeSharedButton');button.disabled=true;setCloudStatus('공유 도면 만드는 중…');const {error}=await supabaseClient.from('dbd_map_atlas_state').upsert({id:'main',document:JSON.parse(JSON.stringify(data)),updated_at:new Date().toISOString()},{onConflict:'id'});button.disabled=false;if(error){setCloudStatus('공유 도면 만들기 실패 · 권한을 확인해줘');return}sharedReady=true;sharedMissing=false;updateAuthUi();setCloudStatus('공유 도면이 만들어졌어')}
 function svgEl(name,attrs={}){const e=document.createElementNS(SVGNS,name);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));return e}
 function pointFromEvent(e,snap=true){const p=board.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(board.getScreenCTM().inverse()),round=v=>snap?Math.round(v/grid)*grid:Math.round(v*10)/10;return {x:Math.max(0,Math.min(1000,round(q.x))),y:Math.max(0,Math.min(680,round(q.y)))}}
 function bounds(o){if(o.type==='wall')return {x:Math.min(o.x1,o.x2),y:Math.min(o.y1,o.y2),w:Math.max(1,Math.abs(o.x2-o.x1)),h:Math.max(1,Math.abs(o.y2-o.y1))};if(o.type==='zone'||o.type==='blocked')return{x:o.x,y:o.y,w:o.w,h:o.h};if(o.type==='draw'&&Array.isArray(o.points)&&o.points.length){const xs=o.points.map(p=>p.x),ys=o.points.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);return{x,y,w:Math.max(1,Math.max(...xs)-x),h:Math.max(1,Math.max(...ys)-y)}}if(o.type==='label')return{x:o.x-30,y:o.y-22,w:Math.max(60,(o.label||'텍스트').length*16),h:44};return{x:o.x-24,y:o.y-24,w:48,h:48}}
@@ -250,7 +277,7 @@ document.getElementById('mapSearch').addEventListener('input',renderMapList);
 function render(){
   const m=currentMap();if(!m)return;
   document.getElementById('currentTitle').textContent=m.name;
-  document.getElementById('currentSubtitle').textContent='그리드 평면도 · 도형을 직접 배치하고 저장할 수 있어';
+  document.getElementById('currentSubtitle').textContent=cloudConfigured&&!isEditor?'공유 도면 · 보기 전용': '그리드 평면도 · 도형을 직접 배치하고 저장할 수 있어';
   document.getElementById('mapCount').textContent=String(data.maps.length).padStart(2,'0');
   renderMapList();
   document.getElementById('floorTabs').innerHTML=m.floorNames.map((name,i)=>'<button class="tab-button '+(i===floorIndex?'active':'')+'" data-floor="'+i+'">'+esc(name)+'</button>').join('');
@@ -267,16 +294,18 @@ function render(){
   document.getElementById('propsEmpty').hidden=!!selected;document.getElementById('propertyFields').hidden=!selected;
   if(selected){document.getElementById('objectLabel').value=selected.label||'';document.getElementById('objectColor').value=selected.fill||'#b8ddc4';document.getElementById('objectColor').disabled=selected.type!=='zone'&&selected.type!=='draw';const size=Math.max(25,Math.min(200,Math.round((Number(selected.scale)||1)*100))),rotation=normalizedRotation(selected.rotation);document.getElementById('objectSize').value=size;document.getElementById('objectSizeValue').textContent=size+'%';document.getElementById('objectRotation').value=rotation;document.getElementById('objectRotationValue').textContent=rotation+'°'}
   document.getElementById('canvasState').textContent=tool==='select'?'선택 도구 · 오브젝트를 드래그해 옮길 수 있어':tool==='draw'?'자유선 도구 · 드래그해서 직접 그려봐':tool==='wall'||tool==='zone'||tool==='blocked'?'드래그해서 '+(tool==='wall'?'벽':tool==='blocked'?'막힌 구역':'구역')+'을 그려봐':'한 번 눌러 배치해';
+  applyEditorAccess();
 }
-function setTool(next){tool=next;selectedId=null;document.querySelectorAll('.tool-button').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));render()}
-function addPointObject(type,p){remember();const label=type==='label'?(document.getElementById('newLabel')?.value||'텍스트'):'';const o={id:crypto.randomUUID(),type,x:p.x,y:p.y,label};objects().push(o);selectedId=o.id;save();render()}
+function setTool(next){if(!canEditMap()&&next!=='select')return;tool=next;selectedId=null;document.querySelectorAll('.tool-button').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));render()}
+function addPointObject(type,p){if(!canEditMap())return;remember();const label=type==='label'?(document.getElementById('newLabel')?.value||'텍스트'):'';const o={id:crypto.randomUUID(),type,x:p.x,y:p.y,label};objects().push(o);selectedId=o.id;save();render()}
 function makePreview(type,start){const el=svgEl(type==='wall'?'line':'rect',{class:'draft'});if(type==='wall'){el.setAttribute('x1',start.x);el.setAttribute('y1',start.y);el.setAttribute('x2',start.x);el.setAttribute('y2',start.y)}else{el.setAttribute('x',start.x);el.setAttribute('y',start.y);el.setAttribute('width',1);el.setAttribute('height',1)}board.appendChild(el);return el}
 board.addEventListener('pointerdown',e=>{
+  if(!canEditMap()&&tool!=='select')return;
   if(tool==='draw'){const p=pointFromEvent(e,false),el=svgEl('path',{class:'draft',d:'M'+p.x+' '+p.y,fill:'none',stroke:document.getElementById('zoneColor').value,'stroke-width':8,'stroke-linecap':'round','stroke-linejoin':'round'});board.appendChild(el);draft={type:'draw',points:[p],el};board.setPointerCapture(e.pointerId);return}
   const p=pointFromEvent(e);
   if(tool==='select'){
     const hit=e.target.closest('[data-id]'),id=hit?.getAttribute('data-id');selectedId=id||null;const obj=objects().find(x=>x.id===id);
-    render();if(obj){dragState={id,start:p,el:board.querySelector('[data-id="'+id+'"]'),dx:0,dy:0};board.setPointerCapture(e.pointerId)}return
+    render();if(obj&&canEditMap()){dragState={id,start:p,el:board.querySelector('[data-id="'+id+'"]'),dx:0,dy:0};board.setPointerCapture(e.pointerId)}return
   }
   if(tool==='wall'||tool==='zone'||tool==='blocked'){draft={type:tool,start:p,end:p,el:makePreview(tool,p)};board.setPointerCapture(e.pointerId);return}
   addPointObject(tool,p)
@@ -299,7 +328,7 @@ board.addEventListener('pointerup',e=>{
   if(dragState){const obj=objects().find(x=>x.id===dragState.id),dx=Math.round((dragState.dx||0)/grid)*grid,dy=Math.round((dragState.dy||0)/grid)*grid;if(obj&&(dx||dy)){remember();if(obj.type==='wall'){obj.x1+=dx;obj.x2+=dx;obj.y1+=dy;obj.y2+=dy}else if(obj.type==='draw'){obj.points=obj.points.map(p=>({x:Math.max(0,Math.min(1000,p.x+dx)),y:Math.max(0,Math.min(680,p.y+dy))}))}else{obj.x+=dx;obj.y+=dy}}dragState=null;save();render()}
 });
 board.addEventListener('pointercancel',()=>{if(draft){draft.el.remove();draft=null}if(dragState){dragState=null;render()}});
-function mutateSelected(change){const o=objects().find(x=>x.id===selectedId);if(!o)return;remember();change(o);save();render()}
+function mutateSelected(change){if(!canEditMap())return;const o=objects().find(x=>x.id===selectedId);if(!o)return;remember();change(o);save();render()}
 const objectSizeInput=document.getElementById('objectSize');
 objectSizeInput.addEventListener('input',e=>{const o=objects().find(x=>x.id===selectedId);if(!o)return;const el=board.querySelector('[data-id="'+selectedId+'"]');document.getElementById('objectSizeValue').textContent=e.target.value+'%';if(el)el.setAttribute('transform',objectTransform(o,{scale:Number(e.target.value)/100,rotation:normalizedRotation(o.rotation)}))});
 objectSizeInput.addEventListener('change',e=>mutateSelected(o=>{o.scale=Number(e.target.value)/100}));
@@ -310,13 +339,13 @@ document.getElementById('rotateLeft').addEventListener('click',()=>mutateSelecte
 document.getElementById('rotateRight').addEventListener('click',()=>mutateSelected(o=>{o.rotation=normalizedRotation((Number(o.rotation)||0)+15)}));
 document.getElementById('objectLabel').addEventListener('change',e=>mutateSelected(o=>{o.label=e.target.value}));
 document.getElementById('objectColor').addEventListener('change',e=>mutateSelected(o=>{if(o.type==='zone'||o.type==='draw')o.fill=e.target.value}));
-document.getElementById('deleteObject').addEventListener('click',()=>{if(!selectedId)return;remember();const i=objects().findIndex(o=>o.id===selectedId);if(i>=0)objects().splice(i,1);selectedId=null;save();render()});
+document.getElementById('deleteObject').addEventListener('click',()=>{if(!canEditMap()||!selectedId)return;remember();const i=objects().findIndex(o=>o.id===selectedId);if(i>=0)objects().splice(i,1);selectedId=null;save();render()});
 document.querySelectorAll('.tool-button').forEach(b=>b.addEventListener('click',()=>setTool(b.dataset.tool)));
-document.getElementById('addMap').addEventListener('click',()=>{const name=prompt('새 맵 이름을 적어줘','새 맵');if(!name?.trim())return;remember();const id='map-'+crypto.randomUUID();data.maps.push({id,name:name.trim(),icon:'⌖',floorNames:['지상'],layouts:{'0-1':[],'0-2':[],'0-3':[]}});mapId=id;floorIndex=0;variation=1;selectedId=null;save();render()});
-document.getElementById('renameMap').addEventListener('click',()=>{const m=currentMap(),name=prompt('맵 이름',m.name);if(!name?.trim())return;remember();m.name=name.trim();save();render()});
-document.getElementById('addFloor').addEventListener('click',()=>{const m=currentMap(),name=prompt('추가할 층 이름','새 층');if(!name?.trim())return;remember();m.floorNames.push(name.trim());floorIndex=m.floorNames.length-1;for(let v=1;v<=3;v++)m.layouts[floorIndex+'-'+v]=[];variation=1;selectedId=null;save();render()});
-document.getElementById('copyFirst').addEventListener('click',()=>{if(variation===1)return;remember();currentMap().layouts[floorIndex+'-'+variation]=JSON.parse(JSON.stringify(currentMap().layouts[floorIndex+'-1']||[]));selectedId=null;save();render()});
-document.getElementById('clearLayout').addEventListener('click',()=>{if(!confirm('현재 층과 배치에서 내가 추가한 선, 구역, 표식을 지울까? 기본 맵 도식은 남아 있어.'))return;remember();currentMap().layouts[layoutKey()]=[];selectedId=null;save();render()});
+document.getElementById('addMap').addEventListener('click',()=>{if(!canEditMap())return;const name=prompt('새 맵 이름을 적어줘','새 맵');if(!name?.trim())return;remember();const id='map-'+crypto.randomUUID();data.maps.push({id,name:name.trim(),icon:'⌖',floorNames:['지상'],layouts:{'0-1':[],'0-2':[],'0-3':[]}});mapId=id;floorIndex=0;variation=1;selectedId=null;save();render()});
+document.getElementById('renameMap').addEventListener('click',()=>{if(!canEditMap())return;const m=currentMap(),name=prompt('맵 이름',m.name);if(!name?.trim())return;remember();m.name=name.trim();save();render()});
+document.getElementById('addFloor').addEventListener('click',()=>{if(!canEditMap())return;const m=currentMap(),name=prompt('추가할 층 이름','새 층');if(!name?.trim())return;remember();m.floorNames.push(name.trim());floorIndex=m.floorNames.length-1;for(let v=1;v<=3;v++)m.layouts[floorIndex+'-'+v]=[];variation=1;selectedId=null;save();render()});
+document.getElementById('copyFirst').addEventListener('click',()=>{if(!canEditMap()||variation===1)return;remember();currentMap().layouts[floorIndex+'-'+variation]=JSON.parse(JSON.stringify(currentMap().layouts[floorIndex+'-1']||[]));selectedId=null;save();render()});
+document.getElementById('clearLayout').addEventListener('click',()=>{if(!canEditMap()||!confirm('현재 층과 배치에서 내가 추가한 선, 구역, 표식을 지울까? 기본 맵 도식은 남아 있어.'))return;remember();currentMap().layouts[layoutKey()]=[];selectedId=null;save();render()});
 document.getElementById('saveButton').addEventListener('click',save);
 document.getElementById('undoButton').addEventListener('click',()=>{if(!undoStack.length)return;redoStack.push(JSON.stringify(data));data=JSON.parse(undoStack.pop());selectedId=null;save();render()});
 document.getElementById('redoButton').addEventListener('click',()=>{if(!redoStack.length)return;undoStack.push(JSON.stringify(data));data=JSON.parse(redoStack.pop());selectedId=null;save();render()});
@@ -324,16 +353,24 @@ function download(name,content,type){const a=document.createElement('a'),url=URL
 document.getElementById('exportJson').addEventListener('click',()=>download('mist-map-atlas-backup.json',JSON.stringify(data,null,2),'application/json'));
 document.getElementById('exportSvg').addEventListener('click',()=>{const clone=board.cloneNode(true);clone.setAttribute('xmlns',SVGNS);clone.setAttribute('width','1000');clone.setAttribute('height','680');clone.querySelectorAll('.selection-outline,.draft').forEach(x=>x.remove());download(currentMap().name.replace(/[^\w가-힣-]+/g,'-')+'-'+variation+'.svg',new XMLSerializer().serializeToString(clone),'image/svg+xml')});
 document.getElementById('importJson').addEventListener('click',()=>document.getElementById('fileInput').click());
-document.getElementById('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{try{const next=JSON.parse(reader.result);if(!validData(next))throw new Error('형식');if(!confirm('현재 도면을 백업 파일 내용으로 바꿀까?'))return;remember();data=next;mapId=data.maps[0].id;floorIndex=0;variation=1;selectedId=null;save();render()}catch{alert('이 사이트에서 내보낸 JSON 백업을 골라줘.')}finally{e.target.value=''}};reader.readAsText(f)});
+document.getElementById('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!canEditMap()){e.target.value='';return}const reader=new FileReader();reader.onload=()=>{try{const next=JSON.parse(reader.result);if(!validData(next))throw new Error('형식');if(!confirm('현재 도면을 백업 파일 내용으로 바꿀까?'))return;remember();data=next;mapId=data.maps[0].id;floorIndex=0;variation=1;selectedId=null;save();render()}catch{alert('이 사이트에서 내보낸 JSON 백업을 골라줘.')}finally{e.target.value=''}};reader.readAsText(f)});
 document.addEventListener('keydown',e=>{
   const tag=e.target.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
+  if(!canEditMap())return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();document.getElementById('undoButton').click()}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();document.getElementById('redoButton').click()}
   else if(e.key==='Delete'||e.key==='Backspace'){if(selectedId)document.getElementById('deleteObject').click()}
   else if(e.key==='Escape')setTool('select')
 });
+document.getElementById('loginButton').addEventListener('click',()=>{document.getElementById('authError').textContent='';document.getElementById('authDialog').showModal()});
+document.getElementById('cancelLogin').addEventListener('click',()=>document.getElementById('authDialog').close());
+document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();if(!supabaseClient){document.getElementById('authError').textContent='로그인 서버 설정이 아직 완료되지 않았어.';return}const button=document.getElementById('submitLogin');button.disabled=true;document.getElementById('authError').textContent='로그인 중…';const {error}=await supabaseClient.auth.signInWithPassword({email:document.getElementById('authEmail').value.trim(),password:document.getElementById('authPassword').value});button.disabled=false;if(error){document.getElementById('authError').textContent='로그인하지 못했어. 초대받은 계정과 비밀번호를 확인해줘.';return}document.getElementById('authPassword').value='';document.getElementById('authDialog').close()});
+document.getElementById('createAccountButton').addEventListener('click',async()=>{if(!supabaseClient){document.getElementById('authError').textContent='로그인 서버 설정이 아직 완료되지 않았어.';return}const button=document.getElementById('createAccountButton'),email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(!email||!password){document.getElementById('authError').textContent='이메일과 비밀번호를 입력해줘.';return}button.disabled=true;document.getElementById('authError').textContent='계정 만드는 중…';const {data,error}=await supabaseClient.auth.signUp({email,password});button.disabled=false;if(error){document.getElementById('authError').textContent='계정을 만들지 못했어. 이메일 주소나 비밀번호를 확인해줘.';return}if(data.session){document.getElementById('authPassword').value='';document.getElementById('authDialog').close();return}document.getElementById('authError').textContent='확인 메일을 보냈어. 메일 확인 후 여기로 돌아와 로그인해줘.'});
+document.getElementById('logoutButton').addEventListener('click',async()=>{if(supabaseClient)await supabaseClient.auth.signOut()});
+document.getElementById('initializeSharedButton').addEventListener('click',seedSharedData);
 render();
-if(dataMigrated)save();
+if(dataMigrated&&!cloudConfigured)save();
+initializeCloud();
 </script>
 </body>
 </html>
